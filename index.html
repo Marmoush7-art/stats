@@ -453,7 +453,14 @@ function render() {
   const tr = document.createElement("tr");
 
   const cells = [
-   `<td>${field(i,"name",p.name,"text")}</td>`,
+   `<td>
+  <div class="player-name">
+    ${p.image ? `<img class="player-photo"
+      src="${p.image}"
+      onerror="this.style.display='none'">` : ""}
+    ${field(i,"name",p.name,"text")}
+  </div>
+</td>`,
    `<td>${field(i,"pos",p.pos,"text")}</td>`,
    `<td>${field(i,"age",p.age)}</td>`,
    `<td>${field(i,"ovr",p.ovr)}</td>`,
