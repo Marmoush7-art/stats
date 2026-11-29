@@ -173,6 +173,23 @@ footer {
   header {padding:20px}
   .container {padding:15px}
 }
+
+.player-name {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:175px;
+}
+
+.player-photo {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #6cabdd;
+  background:#29445d;
+}
+  
 </style>
 </head>
 
@@ -351,6 +368,30 @@ const initialPlayers = [
 ];
 
 let players = JSON.parse(localStorage.getItem("cityCareer27")) || initialPlayers;
+
+const playerImages = {
+  "Erling Haaland": "static/images/haaland.png",
+  "Phil Foden": "static/images/foden.png",
+  "Rodri": "static/images/rodri.png",
+  "Gianluigi Donnarumma": "static/images/donnarumma.png",
+  "Ruben Dias": "static/images/ruben-dias.png",
+  "Josko Gvardiol": "static/images/gvardiol.png",
+  "John Stones": "static/images/stones.png",
+  "Rico Lewis": "static/images/rico-lewis.png",
+  "Nico Gonzalez": "static/images/nico-gonzalez.png",
+  "Bernardo Silva": "static/images/bernardo.png",
+  "Kevin De Bruyne": "static/images/de-bruyne.png",
+  "Jeremy Doku": "static/images/doku.png",
+  "Savinho": "static/images/savinho.png",
+  "Omar Marmoush": "static/images/marmoush.png",
+  "Ederson": "static/images/ederson.png"
+};
+
+players.forEach(p => {
+  if (!p.image) p.image = playerImages[p.name] || "";
+});
+
+localStorage.setItem("cityCareer27", JSON.stringify(players));
 
 // =====================================
 // SAUVEGARDE
