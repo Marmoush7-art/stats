@@ -583,7 +583,7 @@ function updateStats() {
  players.filter(p=>p.ovr>p.prevOvr).length+" ↑";
 
  document.getElementById("unchanged").textContent =
- players.filter(p=>p.ovr===p.prevOvr).length+" →";
+ document.getElementById("improving").textContent =  players.filter(p => Number(p.ovr) > Number(p.prevOvr)).length + " ↑";  document.getElementById("unchanged").textContent =  players.filter(p => Number(p.ovr) === Number(p.prevOvr)).length + " →";  document.getElementById("declining").textContent =  players.filter(p => Number(p.ovr) < Number(p.prevOvr)).length + " ↓";+" →";
 
  document.getElementById("declining").textContent =
  players.filter(p=>p.ovr<p.prevOvr).length+" ↓";
