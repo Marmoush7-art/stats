@@ -520,15 +520,39 @@ function sortPlayers(column) {
     sortDirection = 1;
   }
 
-  players.sort((a,b) => {
+  // Ordre personnalisé des postes
+  const positionOrder = [
+    "G",
+    "DD",
+    "DC",
+    "DG",
+    "MDC",
+    "MC",
+    "MOC",
+    "AD",
+    "AG",
+    "BU"
+  ];
+
+  players.sort((a, b) => {
 
     let A = a[column];
     let B = b[column];
 
+    if (column === "pos") {
+      A = positionOrder.indexOf(A);
+      B = positionOrder.indexOf(B);
+
+      if (A === -1) A = 999;
+      if (B === -1) B = 999;
+
+      return (A - B) * sortDirection;
+    }
+
     if (typeof A === "string") {
       return A.localeCompare(B, "fr", {
-        numeric:true,
-        sensitivity:"base"
+        numeric: true,
+        sensitivity: "base"
       }) * sortDirection;
     }
 
