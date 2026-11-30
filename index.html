@@ -243,10 +243,6 @@ th.sortable:hover {
       <strong id="morale">0%</strong>
     </div>
     <div class="card">
-      <small>Masse salariale / semaine</small>
-      <strong id="wages">0 €</strong>
-    </div>
-    <div class="card">
       <small>Note moyenne</small>
       <strong id="rating">0</strong>
     </div>
@@ -295,7 +291,6 @@ th.sortable:hover {
   <th class="sortable" onclick="sortPlayers('g')">Buts ↕</th>
   <th class="sortable" onclick="sortPlayers('a')">Passes D. ↕</th>
   <th class="sortable" onclick="sortPlayers('rating')">Note ↕</th>
-  <th class="sortable" onclick="sortPlayers('wage')">Salaire ↕</th>
   <th class="sortable" onclick="sortPlayers('contract')">Contrat ↕</th>
   <th>Action</th>
 </tr>
@@ -365,32 +360,32 @@ th.sortable:hover {
 // Tu peux modifier tous les joueurs et toutes les statistiques.
 
 const initialPlayers = [
- {name:"Gianluigi Donnarumma",pos:"G",age:27,ovr:89,prevOvr:88,value:65,prevValue:60,morale:90,prevMorale:85,apps:25,g:0,a:0,rating:7.2,wage:250000,contract:2029},
- {name:"Geronimo Rulli",pos:"G",age:27,ovr:89,prevOvr:88,value:65,prevValue:60,morale:90,prevMorale:85,apps:25,g:0,a:0,rating:7.2,wage:250000,contract:2029},
- {name:"Marcus Bettinelli",pos:"G",age:27,ovr:89,prevOvr:88,value:65,prevValue:60,morale:90,prevMorale:85,apps:25,g:0,a:0,rating:7.2,wage:250000,contract:2029},
- {name:"Rayan Ait-Nouri",pos:"DG",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:92,prevMorale:92,apps:27,g:2,a:1,rating:7.4,wage:200000,contract:2029},
- {name:"Kaden Braithwaite",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:92,prevMorale:92,apps:27,g:2,a:1,rating:7.4,wage:200000,contract:2029},
- {name:"Ruben Dias",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:92,prevMorale:92,apps:27,g:2,a:1,rating:7.4,wage:200000,contract:2029},
- {name:"Marc Guéhi",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:92,prevMorale:92,apps:27,g:2,a:1,rating:7.4,wage:200000,contract:2029},
- {name:"Josko Gvardiol",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:92,prevMorale:92,apps:27,g:2,a:1,rating:7.4,wage:200000,contract:2029},
- {name:"Abdukodir Khusanov",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:92,prevMorale:92,apps:27,g:2,a:1,rating:7.4,wage:200000,contract:2029},
- {name:"Rico Lewis",pos:"DD",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:92,prevMorale:92,apps:27,g:2,a:1,rating:7.4,wage:200000,contract:2029},
- {name:"Matheus Nunes",pos:"DD",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:92,prevMorale:92,apps:27,g:2,a:1,rating:7.4,wage:200000,contract:2029},
- {name:"Vitor Reis",pos:"DC",age:24,ovr:87,prevOvr:86,value:75,prevValue:70,morale:89,prevMorale:85,apps:24,g:3,a:2,rating:7.5,wage:180000,contract:2030},
- {name:"Elliot Anderson",pos:"MDC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:82,prevMorale:88,apps:25,g:8,a:6,rating:7.6,wage:225000,contract:2029},
- {name:"Ayyoub Bouaddi",pos:"MDC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:82,prevMorale:88,apps:25,g:8,a:6,rating:7.6,wage:225000,contract:2029},
- {name:"Rayan Cherki",pos:"MOC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:82,prevMorale:88,apps:25,g:8,a:6,rating:7.6,wage:225000,contract:2029},
- {name:"Enzo Fernandez",pos:"MC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:82,prevMorale:88,apps:25,g:8,a:6,rating:7.6,wage:225000,contract:2029},
- {name:"Phil Foden",pos:"MOC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:82,prevMorale:88,apps:25,g:8,a:6,rating:7.6,wage:225000,contract:2029},
- {name:"Matéo Kovacic",pos:"MC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:82,prevMorale:88,apps:25,g:8,a:6,rating:7.6,wage:225000,contract:2029},
- {name:"Nico O'Reilly",pos:"MC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:82,prevMorale:88,apps:25,g:8,a:6,rating:7.6,wage:225000,contract:2029},
- {name:"Floyd Samba",pos:"MC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:82,prevMorale:88,apps:25,g:8,a:6,rating:7.6,wage:225000,contract:2029},
- {name:"Allan",pos:"AD",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:88,prevMorale:85,apps:22,g:5,a:5,rating:7.3,wage:150000,contract:2029},
- {name:"Jeremy Doku",pos:"AG",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:88,prevMorale:85,apps:22,g:5,a:5,rating:7.3,wage:150000,contract:2029},
- {name:"Erling Haaland",pos:"BU",age:26,ovr:91,prevOvr:91,value:180,prevValue:180,morale:96,prevMorale:94,apps:28,g:25,a:5,rating:8.1,wage:375000,contract:2030},
- {name:"Ryan McAidoo",pos:"AD",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:88,prevMorale:85,apps:22,g:5,a:5,rating:7.3,wage:150000,contract:2029},
- {name:"Iliman Ndiaye",pos:"AD",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:88,prevMorale:85,apps:22,g:5,a:5,rating:7.3,wage:150000,contract:2029},
- {name:"Antoine Semenyo",pos:"AD",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:88,prevMorale:85,apps:22,g:5,a:5,rating:7.3,wage:150000,contract:2029},
+ {name:"Gianluigi Donnarumma",pos:"G",age:27,ovr:89,prevOvr:88,value:88,prevValue:88,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2030},
+ {name:"Geronimo Rulli",pos:"G",age:27,ovr:89,prevOvr:88,value:65,prevValue:60,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2028},
+ {name:"Marcus Bettinelli",pos:"G",age:27,ovr:89,prevOvr:88,value:65,prevValue:60,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2027},
+ {name:"Rayan Ait-Nouri",pos:"DG",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2030},
+ {name:"Kaden Braithwaite",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2028},
+ {name:"Ruben Dias",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:80,prevMorale:80,apps:0,g:2,a:1,rating:0,contract:2029},
+ {name:"Marc Guéhi",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:80,prevMorale:80,apps:0,g:2,a:1,rating:0,contract:2031},
+ {name:"Josko Gvardiol",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:80,prevMorale:80,apps:0,g:2,a:1,rating:0,contract:2031},
+ {name:"Abdukodir Khusanov",pos:"DC",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:80,prevMorale:80,apps:0,g:2,a:1,rating:0,contract:2031},
+ {name:"Rico Lewis",pos:"DD",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:80,prevMorale:80,apps:0,g:2,a:1,rating:0,contract:2030},
+ {name:"Matheus Nunes",pos:"DD",age:29,ovr:88,prevOvr:88,value:70,prevValue:70,morale:80,prevMorale:80,apps:0,g:2,a:1,rating:0,contract:2028},
+ {name:"Vitor Reis",pos:"DC",age:24,ovr:87,prevOvr:86,value:75,prevValue:70,morale:80,prevMorale:80,apps:0,g:3,a:2,rating:0,contract:2029},
+ {name:"Elliot Anderson",pos:"MDC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:80,prevMorale:80,apps:0,g:8,a:6,rating:0,contract:2031},
+ {name:"Ayyoub Bouaddi",pos:"MDC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:80,prevMorale:80,apps:0,g:8,a:6,rating:0,contract:2031},
+ {name:"Rayan Cherki",pos:"MOC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:80,prevMorale:80,apps:0,g:8,a:6,rating:0,contract:2030},
+ {name:"Enzo Fernandez",pos:"MC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:80,prevMorale:80,apps:0,g:8,a:6,rating:0,contract:2031},
+ {name:"Phil Foden",pos:"MOC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:80,prevMorale:80,apps:0,g:8,a:6,rating:0,contract:2030},
+ {name:"Matéo Kovacic",pos:"MC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:80,prevMorale:80,apps:0,g:8,a:6,rating:0,contract:2027},
+ {name:"Nico O'Reilly",pos:"MC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:80,prevMorale:80,apps:0,g:8,a:6,rating:0,contract:2030},
+ {name:"Floyd Samba",pos:"MC",age:26,ovr:88,prevOvr:89,value:90,prevValue:95,morale:80,prevMorale:80,apps:0,g:8,a:6,rating:0,contract:2028},
+ {name:"Allan",pos:"AD",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:80,prevMorale:80,apps:0,g:5,a:5,rating:0,contract:2031},
+ {name:"Jeremy Doku",pos:"AG",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:80,prevMorale:80,apps:0,g:5,a:5,rating:0,contract:2031},
+ {name:"Erling Haaland",pos:"BU",age:26,ovr:91,prevOvr:91,value:180,prevValue:180,morale:96,prevMorale:80,apps:0,g:25,a:5,rating:8.1,contract:2034},
+ {name:"Ryan McAidoo",pos:"AD",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:80,prevMorale:80,apps:0,g:5,a:5,rating:0,contract:2028},
+ {name:"Iliman Ndiaye",pos:"AD",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:80,prevMorale:80,apps:0,g:5,a:5,rating:0,contract:2031},
+ {name:"Antoine Semenyo",pos:"AD",age:24,ovr:84,prevOvr:83,value:55,prevValue:50,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
 ];
 
 let players = JSON.parse(localStorage.getItem("cityCareer27")) || initialPlayers;
@@ -491,7 +486,6 @@ function render() {
    `<td>${field(i,"g",p.g)}</td>`,
    `<td>${field(i,"a",p.a)}</td>`,
    `<td>${field(i,"rating",p.rating)}</td>`,
-   `<td>${field(i,"wage",p.wage)}</td>`,
    `<td>${field(i,"contract",p.contract)}</td>`,
    `<td><button class="danger" onclick="removePlayer(${i})">✕</button></td>`
   ];
@@ -576,7 +570,6 @@ function updateStats() {
  document.getElementById("market").textContent=sum("value").toFixed(1)+" M€";
  document.getElementById("average").textContent=average;
  document.getElementById("morale").textContent=morale+"%";
- document.getElementById("wages").textContent=sum("wage").toLocaleString("fr-FR")+" €";
  document.getElementById("rating").textContent=rating;
 
  document.getElementById("improving").textContent =
@@ -609,7 +602,6 @@ function addPlayer() {
   g:0,
   a:0,
   rating:0,
-  wage:20000,
   contract:2030
  });
 
