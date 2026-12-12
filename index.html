@@ -26,6 +26,26 @@ button.small{padding:6px 9px;font-size:12px}
 table{width:100%;border-collapse:collapse;min-width:750px}
 th,td{padding:10px;border-bottom:1px solid #31566b;text-align:left}
 th{color:#83d0f7}
+.counter{
+ display:flex;
+ align-items:center;
+ gap:5px;
+}
+.counter button{
+ background:#6cabd0;
+ color:#071923;
+ border:0;
+ border-radius:5px;
+ width:27px;
+ height:27px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.counter span{
+ min-width:28px;
+ text-align:center;
+ font-weight:bold;
+}
 .table-wrap{overflow-x:auto}
 .player-card{background:#19445b;padding:12px;border-radius:8px;margin:8px 0}
 .player-card h3{margin:0 0 8px}
@@ -214,23 +234,34 @@ if(id==="composition")makeTeam();
 }
 
 function editPlayer(id){
-let p=players.find(x=>x.id===id);
-if(!p)return;
-let matches=prompt("Nombre de matchs joués :",p.matches);
-if(matches===null)return;
-let goals=prompt("Buts inscrits :",p.goals);
-if(goals===null)return;
-let assists=prompt("Passes décisives :",p.assists);
-if(assists===null)return;
-let average=prompt("Note moyenne des matchs (sur 10) :",p.average);
-if(average===null)return;
-p.matches=Math.max(0,Number(matches)||0);
-p.goals=Math.max(0,Number(goals)||0);
-p.assists=Math.max(0,Number(assists)||0);
-p.average=Math.min(10,Math.max(0,Number(average)||0));
-save();
-}
+ const p=players.find(x=>x.id===id);
+ if(!p)return;
 
+ const field=prompt(
+ "Quelle statistique modifier ?\n1 = Matchs\n2 = Buts\n3 = Passes décisives\n4 = Note moyenne",
+ "1"
+ );
+
+ const fields={
+  "1":"matches",
+  "2":"goals",
+  "3":"assists",
+  "4":"average"
+ };
+
+ const key=fields[field];
+ if(!key)return;
+
+ const value=prompt("Nouvelle valeur :",p[key]);
+ if(value===null)return;
+
+ const number=Number(value);
+ if(!Number.isFinite(number)||number<0)return;
+ if(key==="average"&&number>10)return;
+
+ p[key]=number;
+ save();
+}
 function removePlayer(id){
 if(confirm("Supprimer définitivement ce joueur ?")){
 players=players.filter(p=>p.id!==id);
@@ -285,42 +316,75 @@ matches:0,goals:0,assists:0,average:0
 save();
 }
 
+function counter(id,field,value){
+ return `
+ <div class="counter">
+ <button onclick="changeStat(${id},'${field}',-1)">▼</button>
+ <span>${Number(value).toFixed(field==='average'?1:0)}</span>
+ <button onclick="changeStat(${id},'${field}',1)">▲</button>
+ </div>`;
+}
+
+function changeStat(id,field,amount){
+ const p=players.find(x=>x.id===id);
+ if(!p)return;
+
+ let value=Number(p[field])+amount;
+
+ if(field==='average'){
+  value=Math.max(0,Math.min(10,value));
+ }else{
+  value=Math.max(0,value);
+ }
+
+ p[field]=value;
+ save();
+}
+
 function render(){
-let active=players.filter(p=>p.status==="active");
-let loans=players.filter(p=>p.status==="loan");
-document.getElementById("total").textContent=players.length;
-document.getElementById("actifs").textContent=active.length;
-document.getElementById("pretesCount").textContent=loans.length;
-document.getElementById("buts").textContent=players.reduce((s,p)=>s+p.goals,0);
-document.getElementById("passes").textContent=players.reduce((s,p)=>s+p.assists,0);
+ let active=players.filter(p=>p.status==="active");
+ let loans=players.filter(p=>p.status==="loan");
 
-document.getElementById("activeTable").innerHTML=active.map(p=>`
-<tr>
-<td><b>${safe(p.name)}</b></td><td>${p.pos}</td><td>${p.rating}</td>
-<td>${p.matches}</td><td>${p.goals}</td><td>${p.assists}</td>
-<td>${Number(p.average).toFixed(1)}/10</td>
-<td>
-<button class="action small" onclick="editPlayer(${p.id})">Modifier</button>
-<button class="action small" onclick="sendOnLoan(${p.id})">Prêter</button>
-<button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button>
-</td></tr>`).join("");
+ document.getElementById("total").textContent=players.length;
+ document.getElementById("actifs").textContent=active.length;
+ document.getElementById("pretesCount").textContent=loans.length;
+ document.getElementById("buts").textContent=players.reduce((s,p)=>s+p.goals,0);
+ document.getElementById("passes").textContent=players.reduce((s,p)=>s+p.assists,0);
 
-document.getElementById("loanTable").innerHTML=loans.map(p=>`
-<tr>
-<td><b>${safe(p.name)}</b></td><td>${p.pos}</td><td>${p.rating}</td>
-<td>${safe(p.club||"Non renseigné")}</td>
-<td><button class="action small" onclick="recall(${p.id})">Rappeler</button>
-<button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button></td>
-</tr>`).join("");
+ document.getElementById("activeTable").innerHTML=active.map(p=>`
+ <tr>
+ <td><b>${safe(p.name)}</b></td>
+ <td>${p.pos}</td>
+ <td>${p.rating}</td>
+ <td>${counter(p.id,'matches',p.matches)}</td>
+ <td>${counter(p.id,'goals',p.goals)}</td>
+ <td>${counter(p.id,'assists',p.assists)}</td>
+ <td>${counter(p.id,'average',p.average)}</td>
+ <td>
+ <button class="action small" onclick="sendOnLoan(${p.id})">Prêter</button>
+ <button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button>
+ </td>
+ </tr>`).join("");
 
-document.getElementById("statsCards").innerHTML=players.map(p=>`
-<div class="player-card">
-<h3>${safe(p.name)}</h3>
-<div class="muted">${p.pos} · Note FC 27 : ${p.rating} · ${p.status==="loan"?"Prêté":"Effectif"}</div>
-<p>Matchs : ${p.matches} | Buts : ${p.goals} | Passes : ${p.assists}</p>
-<p>Moyenne : ${Number(p.average).toFixed(1)}/10</p>
-<button class="action small" onclick="editPlayer(${p.id})">Modifier les stats</button>
-</div>`).join("");
+ document.getElementById("loanTable").innerHTML=loans.map(p=>`
+ <tr>
+ <td><b>${safe(p.name)}</b></td>
+ <td>${p.pos}</td>
+ <td>${p.rating}</td>
+ <td>${safe(p.club||"Non renseigné")}</td>
+ <td>
+ <button class="action small" onclick="recall(${p.id})">Rappeler</button>
+ <button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button>
+ </td>
+ </tr>`).join("");
+
+ document.getElementById("statsCards").innerHTML=players.map(p=>`
+ <div class="player-card">
+ <h3>${safe(p.name)}</h3>
+ <div class="muted">${p.pos} · Note FC 27 : ${p.rating}</div>
+ <p>Matchs : ${p.matches} | Buts : ${p.goals} | Passes : ${p.assists}</p>
+ <p>Moyenne : ${Number(p.average).toFixed(1)}/10</p>
+ </div>`).join("");
 }
 
 function safe(s){
