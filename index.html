@@ -316,7 +316,19 @@ document.getElementById("passes").textContent=players.reduce((s,p)=>s+p.assists,
 
 document.getElementById("activeTable").innerHTML=active.map(p=>`
 <tr>
-<td><b>${safe(p.name)}</b></td><td>${p.pos}</td><td>${p.rating}</td>
+<td><b>${safe(p.name)}</b></td><td>
+<select onchange="changePosition(${p.id}, this.value)">
+<option value="G" ${p.pos==="G"?"selected":""}>G</option>
+<option value="DG" ${p.pos==="DG"?"selected":""}>DG</option>
+<option value="DC" ${p.pos==="DC"?"selected":""}>DC</option>
+<option value="DD" ${p.pos==="DD"?"selected":""}>DD</option>
+<option value="MC" ${p.pos==="MC"?"selected":""}>MC</option>
+<option value="MOC" ${p.pos==="MOC"?"selected":""}>MOC</option>
+<option value="AG" ${p.pos==="AG"?"selected":""}>AG</option>
+<option value="AD" ${p.pos==="AD"?"selected":""}>AD</option>
+<option value="BU" ${p.pos==="BU"?"selected":""}>BU</option>
+</select>
+</td><td>${p.rating}</td>
 <td>${counter(p.id,'matches',p.matches)}</td>
 <td>${counter(p.id,'goals',p.goals)}</td>
 <td>${counter(p.id,'assists',p.assists)}</td>
@@ -420,6 +432,14 @@ function score(p) {
   return general * 0.40 +
          performance * 0.40 +
          contribution * 0.20;
+}
+
+function changePosition(id, newPos){
+    const p = players.find(x => x.id === id);
+    if(!p) return;
+
+    p.pos = newPos;
+    save();
 }
 
 function makeTeam() {
