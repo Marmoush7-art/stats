@@ -111,7 +111,7 @@ section{margin-bottom:20px}
 <div class="panel">
 <label>Formation</label>
 <select id="formation" onchange="makeTeam()">
-<option value="433">4-3-3</option>
+<option value="433">4-3-3 OFFENSIF</option>
 <option value="4231">4-2-3-1</option>
 <option value="442">4-4-2</option>
 <option value="352">3-5-2</option>
@@ -343,92 +343,182 @@ document.getElementById("statsCards").innerHTML=players.map(p=>`
 </div>`).join("");
 }
 
-// FORMATIONS : chaque poste est une place à attribuer.
-const formations={
-"433":[["AG","BU","AD"],["MC","MDC","MC"],["DG","DC","DC","DD"],["G"]],
-"4231":[["AG","BU","AD"],["MC","MDC"],["MOC"],["DG","DC","DC","DD"],["G"]],
-"442":[["BU","BU"],["MG","MC","MC","AD"],["DG","DC","DC","DD"],["G"]],
-"352":[["BU","BU"],["MG","MC","MOC","MC","AD"],["DC","DC","DC"],["G"]],
-"343":[["AG","BU","AD"],["MG","MC","MC","AD"],["DC","DC","DC"],["G"]]
+// 4-3-3 OFFENSIF
+const formations = {
+  "433": [
+    ["AG","BU","AD"],
+    ["MC","MOC","MC"],
+    ["DG","DC","DC","DD"],
+    ["G"]
+  ]
 };
 
-// Postes compatibles : les joueurs peuvent dépanner à un poste proche.
-const compatibility={
-G:["G"],
-DC:["DC"],
-DG:["DG","DD","DC"],
-DD:["DD","DG","DC"],
-MDC:["MDC","MC","DC"],
-MC:["MC","MDC","MOC"],
-MOC:["MOC","MC","AD","AG"],
-MG:["MG","AG","DG"],
-AG:["AG","MG","BU"],
-AD:["AD","MG","BU"],
-BU:["BU","AG","AD"]
-};
+// Les postes sont strictement contrôlés.
+function eligible(p, role) {
+  const name = p.name.toLowerCase();
 
-// Score de performance sur 100.
-// La note moyenne est ramenée sur 100.
-// Les buts et passes ajoutent un bonus plafonné.
-function score(p){
-const general=Number(p.rating)||0;
-const average=Number(p.average)||0;
-const performance=average*10;
-const contribution=Math.min(100,(Number(p.goals)||0)*3+(Number(p.assists)||0)*2);
-return general*.40+performance*.40+contribution*.20;
+  if (role === "G") return p.pos === "G";
+
+  if (role === "DC") return p.pos === "DC";
+
+  if (role === "DG") return p.pos === "DG";
+
+  if (role === "DD") return p.pos === "DD";
+
+  // Milieux centraux : aucun défenseur ne peut être sélectionné.
+  if (role === "MC") {
+    return ["MC","MDC"].includes(p.pos) &&
+           name !== "floyd samba";
+  }
+
+  // Meneur de jeu : Foden ou Cherki, ou un autre MOC.
+  if (role === "MOC") {
+    return p.pos === "MOC" ||
+           name.includes("rayan cherki") ||
+           name.includes("phil foden");
+  }
+
+  // Avant-centre : Haaland ou Samba uniquement.
+  if (role === "BU") {
+    return name.includes("erling haaland") ||
+           name.includes("floyd samba");
+  }
+
+  // Ailiers : les joueurs autorisés peuvent changer de côté.
+  if (role === "AG" || role === "AD") {
+    const allowedWingers = [
+      "jérémy doku",
+      "jeremy doku",
+      "antoine semenyo",
+      "phil foden",
+      "iliman ndiaye",
+      "allan",
+      "ryan mcaidoo"
+    ];
+
+    return allowedWingers.includes(name);
+  }
+
+  return false;
 }
 
-function makeTeam(){
-const active=players.filter(p=>p.status==="active");
-const formation=formations[document.getElementById("formation").value];
-const used=new Set();
-let html="";
-let selected=[];
+// Calcul du score de performance.
+function score(p) {
+  const general = Number(p.rating) || 0;
+  const average = Number(p.average) || 0;
 
-formation.forEach(line=>{
-html+='<div class="pitch-line">';
-line.forEach(pos=>{
-let candidates=active.filter(p=>
-!used.has(p.id)&&compatibility[pos].includes(p.pos)
-).sort((a,b)=>score(b)-score(a));
+  const goals = Number(p.goals) || 0;
+  const assists = Number(p.assists) || 0;
 
-let chosen=candidates[0];
-if(chosen){
-used.add(chosen.id);
-selected.push(chosen);
+  const performance = average * 10;
+
+  const contribution = Math.min(
+    100,
+    goals * 3 + assists * 2
+  );
+
+  return general * 0.40 +
+         performance * 0.40 +
+         contribution * 0.20;
 }
-html+=`
-<div class="position">
-<b>${pos}</b><br>
-${chosen?safe(chosen.name):"Poste libre"}<br>
-${chosen?`<small>${chosen.rating} GEN</small><br><small class="score">Score ${score(chosen).toFixed(1)}</small>`:""}
-</div>`;
-});
-html+="</div>";
-});
 
-document.getElementById("pitch").innerHTML=html;
+function makeTeam() {
 
-let averageScore=selected.length?
-selected.reduce((sum,p)=>sum+score(p),0)/selected.length:0;
+  const active = players.filter(
+    p => p.status === "active"
+  );
 
-document.getElementById("teamScore").textContent=
-selected.length+" titulaires sélectionnés · Score moyen : "+averageScore.toFixed(1)+"/100";
+  const used = new Set();
 
-const substitutes=active.filter(p=>!used.has(p.id))
-.sort((a,b)=>score(b)-score(a)).slice(0,7);
+  const formation = formations["433"];
 
-document.getElementById("subs").innerHTML=substitutes.map(p=>`
-<div class="player-card">
-<h3>${safe(p.name)}</h3>
-<p>${p.pos} · Note générale ${p.rating}</p>
-<p class="score">Score de sélection : ${score(p).toFixed(1)}/100</p>
-<p class="muted">${p.matches} matchs · ${p.goals} buts · ${p.assists} passes · Moyenne ${Number(p.average).toFixed(1)}/10</p>
-</div>`).join("");
+  let html = "";
+  let selected = [];
 
-if(substitutes.length===0){
-document.getElementById("subs").innerHTML="<p>Aucun remplaçant disponible.</p>";
-}
+  // Sélectionne le meilleur joueur disponible
+  // pour chaque poste, sans jamais changer son rôle.
+  formation.forEach(line => {
+
+    html += '<div class="pitch-line">';
+
+    line.forEach(role => {
+
+      const candidates = active
+        .filter(p =>
+          !used.has(p.id) &&
+          eligible(p, role)
+        )
+        .sort((a,b) => score(b) - score(a));
+
+      const chosen = candidates[0];
+
+      if (chosen) {
+        used.add(chosen.id);
+        selected.push(chosen);
+      }
+
+      html += `
+        <div class="position">
+          <b>${role}</b><br>
+
+          ${chosen ? safe(chosen.name) : "Poste libre"}
+
+          ${chosen ? `
+            <br><small>${chosen.rating} GEN</small>
+            <br><small class="score">
+              Score : ${score(chosen).toFixed(1)}
+            </small>
+          ` : ""}
+        </div>
+      `;
+    });
+
+    html += '</div>';
+  });
+
+  document.getElementById("pitch").innerHTML = html;
+
+  // Note moyenne du onze.
+  const averageScore = selected.length
+    ? selected.reduce((sum,p) => sum + score(p),0) /
+      selected.length
+    : 0;
+
+  document.getElementById("teamScore").textContent =
+    selected.length +
+    " titulaires sélectionnés · Score moyen : " +
+    averageScore.toFixed(1) + "/100";
+
+  // Les 7 meilleurs joueurs encore disponibles.
+  const substitutes = active
+    .filter(p => !used.has(p.id))
+    .sort((a,b) => score(b) - score(a))
+    .slice(0,7);
+
+  document.getElementById("subs").innerHTML =
+    substitutes.map(p => `
+      <div class="player-card">
+        <h3>${safe(p.name)}</h3>
+
+        <p>${p.pos} · Note générale ${p.rating}</p>
+
+        <p class="score">
+          Score de sélection : ${score(p).toFixed(1)}/100
+        </p>
+
+        <p class="muted">
+          ${p.matches} matchs ·
+          ${p.goals} buts ·
+          ${p.assists} passes ·
+          Moyenne ${Number(p.average).toFixed(1)}/10
+        </p>
+      </div>
+    `).join("");
+
+  if (substitutes.length === 0) {
+    document.getElementById("subs").innerHTML =
+      "<p>Aucun remplaçant disponible.</p>";
+  }
 }
 
 render();
