@@ -4,336 +4,377 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manchester City - FC 27 Career</title>
-
+<title>Manchester City - Carrière FC 27</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#071b2b;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#6ccee4;
- color:#071b2b;
- padding:25px;
- text-align:center;
-}
-header h1{margin:0;font-size:30px}
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- background:#102f45;
- gap:8px;
- padding:12px;
-}
-button{
- cursor:pointer;
- border:0;
- border-radius:7px;
- padding:10px 15px;
- font-weight:bold;
-}
-nav button{background:#1b4963;color:white}
-nav button.active{background:#70d5eb;color:#071b2b}
-main{max-width:1200px;margin:25px auto;padding:15px}
-.page{display:none}
-.page.active{display:block}
-.card{
- background:#12364d;
- padding:18px;
- border-radius:12px;
- margin-bottom:18px;
-}
-.stats{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
-}
-.stat{
- background:#0b283c;
- padding:15px;
- border-radius:9px;
- text-align:center;
-}
-.stat strong{display:block;font-size:25px;color:#75d8ec}
-input,select{
- background:#071b2b;
- color:white;
- border:1px solid #477087;
- border-radius:6px;
- padding:8px;
- max-width:100%;
-}
-table{width:100%;border-collapse:collapse;min-width:800px}
-th,td{padding:10px;border-bottom:1px solid #34566a;text-align:left}
-th{color:#8ce5f4}
-.table{overflow-x:auto}
-.primary{background:#70d5eb;color:#071b2b}
-.danger{background:#a94343;color:white}
-.pitch{
- background:#19704c;
- border:3px solid #a1e5b9;
- border-radius:12px;
- padding:20px;
-}
-.pitchrow{
- display:flex;
- justify-content:space-around;
- gap:8px;
- margin:22px 0;
- flex-wrap:wrap;
-}
-.player{
- background:#0a3b32;
- border:1px solid #b1f2c9;
- border-radius:8px;
- padding:10px;
- text-align:center;
- min-width:90px;
-}
-.player b{display:block;font-size:12px}
-.player span{color:#a7f3c1;font-weight:bold}
-.bench{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
-}
-.bench div{background:#0b283c;padding:12px;border-radius:8px}
-@media(max-width:650px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .bench{grid-template-columns:repeat(2,1fr)}
-}
+body{margin:0;background:#071923;color:white;font-family:Arial,sans-serif}
+header{background:#6cabd0;color:#061b29;padding:24px;text-align:center}
+header h1{margin:0;font-size:28px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#102e40}
+nav button{background:none;color:white;border:0;padding:15px;cursor:pointer;font-weight:bold}
+nav button.active,nav button:hover{background:#6cabd0;color:#071923}
+main{max-width:1200px;margin:auto;padding:20px}
+h2{color:#7dc5ed}
+.panel{background:#102e40;border-radius:12px;padding:18px;margin:15px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#19445b;padding:15px;border-radius:9px}
+.stat strong{display:block;font-size:24px;color:#83d0f7}
+input,select{background:#071923;color:white;border:1px solid #47728a;border-radius:6px;padding:9px;width:100%;margin:4px 0}
+button.action{background:#6cabd0;color:#071923;border:0;border-radius:6px;padding:10px 14px;font-weight:bold;cursor:pointer;margin:4px}
+button.danger{background:#c64e4e;color:white}
+button.small{padding:6px 9px;font-size:12px}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{padding:10px;border-bottom:1px solid #31566b;text-align:left}
+th{color:#83d0f7}
+.table-wrap{overflow-x:auto}
+.player-card{background:#19445b;padding:12px;border-radius:8px;margin:8px 0}
+.player-card h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.hidden{display:none}
+.muted{color:#a9c5d5;font-size:13px}
+.pitch{background:linear-gradient(#287a53,#18543d);border:3px solid #d5f3df;border-radius:12px;padding:20px;margin-top:15px}
+.pitch-line{display:flex;justify-content:space-around;gap:8px;margin:18px 0;flex-wrap:wrap}
+.position{background:#e5f6ec;color:#123b2b;padding:10px;border-radius:8px;text-align:center;min-width:110px;max-width:150px;flex:1}
+.position select{background:white;color:#123b2b;border-color:#aaa;font-size:12px}
+section{margin-bottom:20px}
 </style>
 </head>
-
 <body>
 
 <header>
- <h1>🔵 MANCHESTER CITY</h1>
- <p>FC 27 - MODE CARRIÈRE MANAGER</p>
+<h1>🏆 MANCHESTER CITY</h1>
+<p>MON MODE CARRIÈRE FC 27</p>
 </header>
 
 <nav>
- <button class="active" onclick="page('accueil',this)">Accueil</button>
- <button onclick="page('effectif',this)">Effectif</button>
- <button onclick="page('composition',this)">Composition</button>
- <button onclick="page('mercato',this)">Mercato</button>
+<button class="active" onclick="showTab('accueil',this)">Accueil</button>
+<button onclick="showTab('effectif',this)">Effectif</button>
+<button onclick="showTab('pretes',this)">Joueurs prêtés</button>
+<button onclick="showTab('stats',this)">Statistiques</button>
+<button onclick="showTab('composition',this)">Composition</button>
+<button onclick="showTab('mercato',this)">Mercato</button>
 </nav>
 
 <main>
 
-<section id="accueil" class="page active">
- <div class="card">
-  <h2>Tableau de bord</h2>
-  <div class="stats">
-   <div class="stat"><strong id="nbJoueurs">0</strong>Joueurs actifs</div>
-   <div class="stat"><strong id="nbMatchs">0</strong>Matchs joués</div>
-   <div class="stat"><strong id="nbButs">0</strong>Buts</div>
-   <div class="stat"><strong id="nbPasses">0</strong>Passes D</div>
-  </div>
- </div>
- <div class="card">
-  <h2>Bienvenue dans ta carrière !</h2>
-  <p>Gère tes joueurs, tes statistiques, tes transferts et ta composition automatiquement.</p>
- </div>
+<section id="accueil">
+<h2>Tableau de bord</h2>
+<div class="stats">
+<div class="stat"><strong id="total">45</strong>Joueurs au total</div>
+<div class="stat"><strong id="actifs">26</strong>Dans l'effectif</div>
+<div class="stat"><strong id="pretesCount">19</strong>Prêtés</div>
+<div class="stat"><strong id="buts">0</strong>Buts inscrits</div>
+<div class="stat"><strong id="passes">0</strong>Passes décisives</div>
+</div>
+<div class="panel">
+<h2>Gestion de carrière</h2>
+<p>Modifie les statistiques, rappelle tes joueurs prêtés, recrute et compose ton équipe.</p>
+<button class="action" onclick="resetStats()">Remettre les statistiques à zéro</button>
+<button class="action danger" onclick="resetAll()">Réinitialiser toute la carrière</button>
+<p class="muted">Les modifications sont enregistrées automatiquement sur cet appareil.</p>
+</div>
 </section>
 
-<section id="effectif" class="page">
- <div class="card">
-  <h2>Effectif et statistiques</h2>
-  <input id="recherche" placeholder="Rechercher un joueur..." oninput="afficher()">
-  <br><br>
-  <button class="primary" onclick="ajouter()">+ Ajouter un joueur</button>
-  <div class="table">
-   <table>
-    <thead>
-     <tr>
-      <th>Joueur</th><th>Poste</th><th>GÉN</th>
-      <th>Matchs</th><th>Buts</th><th>Passes D</th>
-      <th>Note moyenne</th><th>Action</th>
-     </tr>
-    </thead>
-    <tbody id="liste"></tbody>
-   </table>
-  </div>
- </div>
+<section id="effectif" class="hidden">
+<h2>Effectif principal</h2>
+<p class="muted">Clique sur un joueur pour modifier ses statistiques.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Joueur</th><th>Poste</th><th>Note FC 27</th><th>Matchs</th><th>Buts</th><th>Passes</th><th>Moyenne</th><th>Action</th></tr></thead>
+<tbody id="activeTable"></tbody>
+</table>
+</div>
 </section>
 
-<section id="composition" class="page">
- <div class="card">
-  <h2>Composition automatique</h2>
-  <select id="formation" onchange="composer()">
-   <option value="433">4-3-3</option>
-   <option value="4231">4-2-3-1</option>
-   <option value="442">4-4-2</option>
-  </select>
-  <div class="pitch" id="terrain"></div>
- </div>
- <div class="card">
-  <h2>Les 7 remplaçants</h2>
-  <div class="bench" id="banc"></div>
- </div>
+<section id="pretes" class="hidden">
+<h2>Joueurs prêtés</h2>
+<p class="muted">Tu peux rappeler un joueur à tout moment.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Joueur</th><th>Poste</th><th>Note FC 27</th><th>Club de prêt</th><th>Action</th></tr></thead>
+<tbody id="loanTable"></tbody>
+</table>
+</div>
 </section>
 
-<section id="mercato" class="page">
- <div class="card">
-  <h2>Mercato</h2>
-  <p>Ajoute des recrues, retire des joueurs ou rappelle tes joueurs prêtés.</p>
-  <button class="primary" onclick="ajouter()">+ Recruter un joueur</button>
-  <div class="table">
-   <table>
-    <thead><tr><th>Joueur</th><th>Poste</th><th>Statut</th><th>Action</th></tr></thead>
-    <tbody id="mercatoListe"></tbody>
-   </table>
-  </div>
- </div>
+<section id="stats" class="hidden">
+<h2>Statistiques des joueurs</h2>
+<div id="statsCards" class="grid"></div>
+</section>
+
+<section id="composition" class="hidden">
+<h2>Composition d'équipe</h2>
+<div class="panel">
+<label>Formation</label>
+<select id="formation" onchange="makeTeam()">
+<option value="433">4-3-3</option>
+<option value="4231">4-2-3-1</option>
+<option value="442">4-4-2</option>
+<option value="352">3-5-2</option>
+<option value="343">3-4-3</option>
+</select>
+<button class="action" onclick="makeTeam()">Générer le meilleur XI</button>
+</div>
+<div class="pitch" id="pitch"></div>
+<h2>Remplaçants</h2>
+<div id="subs" class="grid"></div>
+</section>
+
+<section id="mercato" class="hidden">
+<h2>Mercato</h2>
+<div class="panel">
+<h3>Ajouter un joueur</h3>
+<div class="grid">
+<div><label>Nom</label><input id="newName" placeholder="Nom du joueur"></div>
+<div><label>Poste</label><select id="newPos">
+<option>G</option><option>DC</option><option>DG</option><option>DD</option>
+<option>MDC</option><option>MC</option><option>MOC</option>
+<option>MG</option><option>AG</option><option>AD</option><option>BU</option>
+</select></div>
+<div><label>Note générale</label><input id="newRating" type="number" min="1" max="99" value="75"></div>
+<div><label>Statut</label><select id="newStatus"><option value="active">Effectif principal</option><option value="loan">Prêté</option></select></div>
+<div><label>Club de prêt (si prêté)</label><input id="newClub" placeholder="Nom du club"></div>
+</div>
+<button class="action" onclick="addPlayer()">Ajouter le joueur</button>
+</div>
+<div class="panel">
+<h3>Supprimer un joueur</h3>
+<p class="muted">Tu peux supprimer un joueur depuis le tableau de l'effectif ou celui des joueurs prêtés.</p>
+</div>
 </section>
 
 </main>
 
 <script>
-const cle="city_fc27_career";
+const initialPlayers = [
+["Gianluigi Donnarumma","G",88,"active"],
+["Gerónimo Rulli","G",80,"active"],
+["Marcus Bettinelli","G",69,"active"],
+["Rúben Dias","DC",86,"active"],
+["Joško Gvardiol","DC",85,"active"],
+["Marc Guéhi","DC",85,"active"],
+["Nico O'Reilly","DG",83,"active"],
+["Matheus Nunes","DD",83,"active"],
+["Abdukodir Khusanov","DC",82,"active"],
+["Rayan Aït-Nouri","DG",80,"active"],
+["Rico Lewis","DD",77,"active"],
+["Vitor Reis","DC",76,"active"],
+["Kaden Braithwaite","DC",65,"active"],
+["Enzo Fernández","MC",86,"active"],
+["Elliot Anderson","MDC",85,"active"],
+["Phil Foden","MOC",84,"active"],
+["Iliman Ndiaye","MG",82,"active"],
+["Mateo Kovačić","MC",81,"active"],
+["Ayyoub Bouaddi","MDC",80,"active"],
+["Floyd Samba","MC",64,"active"],
+["Erling Haaland","BU",91,"active"],
+["Rayan Cherki","AD",86,"active"],
+["Antoine Semenyo","AD",85,"active"],
+["Jérémy Doku","AG",84,"active"],
+["Allan","AD",77,"active"],
+["Ryan McAidoo","AD",66,"active"],
 
-let joueurs=JSON.parse(localStorage.getItem(cle)||"null")||[
- {nom:"Erling Haaland",poste:"ST",gen:91,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Phil Foden",poste:"CAM",gen:88,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Rayan Cherki",poste:"RW",gen:86,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Jérémy Doku",poste:"LW",gen:84,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Rúben Dias",poste:"CB",gen:86,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Joško Gvardiol",poste:"CB",gen:85,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Gianluigi Donnarumma",poste:"GK",gen:88,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Matheus Nunes",poste:"RB",gen:83,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Nico O'Reilly",poste:"LB",gen:83,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Enzo Fernández",poste:"CM",gen:86,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Elliot Anderson",poste:"CDM",gen:85,matchs:0,buts:0,passes:0,note:0,pret:false},
- {nom:"Jack Grealish",poste:"LW",gen:82,matchs:0,buts:0,passes:0,note:0,pret:true},
- {nom:"Omar Marmoush",poste:"ST",gen:82,matchs:0,buts:0,passes:0,note:0,pret:true}
+["Jack Grealish","MG",82,"loan","Everton"],
+["Omar Marmoush","AG",82,"loan","Tottenham"],
+["Juma Bah","DC",73,"loan","FC Augsburg"],
+["Mathys Detourbet","MG",73,"loan","AS Monaco"],
+["Claudio Echeverri","MOC",73,"loan","Benfica"],
+["Stephen Mfuni","DC",72,"loan","Coventry City"],
+["Kalvin Phillips","MDC",72,"loan","Sheffield United"],
+["Divine Mukasa","MOC",71,"loan","West Ham"],
+["Pierce Charles","G",71,"loan","QPR"],
+["Max Alleyne","DC",70,"loan","Burnley"],
+["Sverre Nypan","MC",69,"loan","Lommel"],
+["Divin Mubama","BU",68,"loan","Southampton"],
+["Jeremy Monga","MG",67,"loan","Swansea City"],
+["Emilio Lawrence","MG",65,"loan","Luton Town"],
+["Jaden Heskey","MC",65,"loan","Sheffield Wednesday"],
+["Oliver Whatmuff","G",65,"loan","Stockport County"],
+["Christian McFarlane","DG",65,"loan","Leicester City"],
+["Charlie Gray","MDC",64,"loan","Wigan Athletic"],
+["Isaiah Dada-Mascoll","MDC",63,"loan","Lommel"]
 ];
 
-function sauvegarder(){
- localStorage.setItem(cle,JSON.stringify(joueurs));
- afficher();
- composer();
- statistiques();
+let players = JSON.parse(localStorage.getItem("cityFC27")) || initialPlayers.map((p,i)=>({
+id:i+1,name:p[0],pos:p[1],rating:p[2],status:p[3],club:p[4]||"",
+matches:0,goals:0,assists:0,average:0
+}));
+
+function save(){
+localStorage.setItem("cityFC27",JSON.stringify(players));
+render();
 }
 
-function page(id,btn){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- btn.classList.add("active");
- afficher();
- composer();
+function showTab(id,btn){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+if(id==="composition")makeTeam();
 }
 
-function moyenne(j){
- return j.matchs>0?j.note:j.gen/10;
+function editPlayer(id){
+let p=players.find(x=>x.id===id);
+if(!p)return;
+let matches=prompt("Nombre de matchs joués :",p.matches);
+if(matches===null)return;
+let goals=prompt("Buts inscrits :",p.goals);
+if(goals===null)return;
+let assists=prompt("Passes décisives :",p.assists);
+if(assists===null)return;
+let average=prompt("Note moyenne des matchs (sur 10) :",p.average);
+if(average===null)return;
+p.matches=Math.max(0,Number(matches)||0);
+p.goals=Math.max(0,Number(goals)||0);
+p.assists=Math.max(0,Number(assists)||0);
+p.average=Math.min(10,Math.max(0,Number(average)||0));
+save();
 }
 
-function afficher(){
- const q=document.getElementById("recherche").value.toLowerCase();
- document.getElementById("liste").innerHTML=joueurs
- .filter(j=>j.nom.toLowerCase().includes(q))
- .map((j,i)=>`
- <tr>
- <td>${j.nom}${j.pret?" 🟡":""}</td>
- <td>${j.poste}</td>
- <td>${j.gen}</td>
- <td><input type="number" min="0" value="${j.matchs}" onchange="modifier(${i},'matchs',this.value)"></td>
- <td><input type="number" min="0" value="${j.buts}" onchange="modifier(${i},'buts',this.value)"></td>
- <td><input type="number" min="0" value="${j.passes}" onchange="modifier(${i},'passes',this.value)"></td>
- <td><input type="number" min="0" max="10" step=".1" value="${j.note}" onchange="modifier(${i},'note',this.value)"></td>
- <td><button class="danger" onclick="supprimer(${i})">Retirer</button></td>
- </tr>`).join("");
-
- document.getElementById("mercatoListe").innerHTML=joueurs.map((j,i)=>`
- <tr><td>${j.nom}</td><td>${j.poste}</td>
- <td>${j.pret?"Prêté":"Actif"}</td>
- <td>
- <button onclick="pret(${i})">${j.pret?"Rappeler":"Prêter"}</button>
- <button class="danger" onclick="supprimer(${i})">Supprimer</button>
- </td></tr>`).join("");
+function removePlayer(id){
+if(confirm("Supprimer définitivement ce joueur ?")){
+players=players.filter(p=>p.id!==id);
+save();
+}
 }
 
-function modifier(i,k,v){
- joueurs[i][k]=Number(v);
- sauvegarder();
+function recall(id){
+let p=players.find(x=>x.id===id);
+if(p){p.status="active";p.club="";save();}
 }
 
-function ajouter(){
- let nom=prompt("Nom du joueur ?");
- if(!nom)return;
- let poste=prompt("Poste (GK, CB, LB, RB, CDM, CM, CAM, LW, RW, ST) ?");
- if(!poste)return;
- let gen=Number(prompt("Note générale ?",80))||80;
- joueurs.push({nom,poste:poste.toUpperCase(),gen,matchs:0,buts:0,passes:0,note:0,pret:false});
- sauvegarder();
+function sendOnLoan(id){
+let p=players.find(x=>x.id===id);
+if(!p)return;
+let club=prompt("Dans quel club est-il prêté ?",p.club||"");
+if(club===null)return;
+p.status="loan";p.club=club;
+save();
 }
 
-function supprimer(i){
- if(confirm("Retirer ce joueur de ta carrière ?")){
- joueurs.splice(i,1);
- sauvegarder();
- }
+function addPlayer(){
+let name=document.getElementById("newName").value.trim();
+let pos=document.getElementById("newPos").value;
+let rating=Number(document.getElementById("newRating").value);
+let status=document.getElementById("newStatus").value;
+let club=document.getElementById("newClub").value.trim();
+if(!name){alert("Entre le nom du joueur.");return;}
+if(rating<1||rating>99){alert("La note doit être comprise entre 1 et 99.");return;}
+players.push({
+id:Date.now(),name,pos,rating,status,club:status==="loan"?club:"",
+matches:0,goals:0,assists:0,average:0
+});
+document.getElementById("newName").value="";
+document.getElementById("newClub").value="";
+save();
+alert("Joueur ajouté !");
 }
 
-function pret(i){
- joueurs[i].pret=!joueurs[i].pret;
- sauvegarder();
+function resetStats(){
+if(!confirm("Remettre toutes les statistiques à zéro ?"))return;
+players.forEach(p=>{p.matches=0;p.goals=0;p.assists=0;p.average=0;});
+save();
 }
 
-function statistiques(){
- let actifs=joueurs.filter(j=>!j.pret);
- document.getElementById("nbJoueurs").textContent=actifs.length;
- document.getElementById("nbMatchs").textContent=actifs.reduce((s,j)=>s+j.matchs,0);
- document.getElementById("nbButs").textContent=actifs.reduce((s,j)=>s+j.buts,0);
- document.getElementById("nbPasses").textContent=actifs.reduce((s,j)=>s+j.passes,0);
+function resetAll(){
+if(!confirm("Effacer toute ta carrière et retrouver les 45 joueurs de départ ?"))return;
+players=initialPlayers.map((p,i)=>({
+id:i+1,name:p[0],pos:p[1],rating:p[2],status:p[3],club:p[4]||"",
+matches:0,goals:0,assists:0,average:0
+}));
+save();
 }
 
-function composer(){
- let actifs=joueurs.filter(j=>!j.pret);
- let formation=document.getElementById("formation").value;
- let postes=formation==="433"
- ?["GK","LB","CB","CB","RB","CM","CDM","CM","LW","ST","RW"]
- :formation==="442"
- ?["GK","LB","CB","CB","RB","LM","CM","CM","RM","ST","ST"]
- :["GK","LB","CB","CB","RB","CDM","CM","LW","CAM","RW","ST"];
+function render(){
+let active=players.filter(p=>p.status==="active");
+let loans=players.filter(p=>p.status==="loan");
+document.getElementById("total").textContent=players.length;
+document.getElementById("actifs").textContent=active.length;
+document.getElementById("pretesCount").textContent=loans.length;
+document.getElementById("buts").textContent=players.reduce((s,p)=>s+p.goals,0);
+document.getElementById("passes").textContent=players.reduce((s,p)=>s+p.assists,0);
 
- let disponibles=[...actifs];
- let onze=postes.map(poste=>{
-  let compatibles=disponibles.filter(j=>j.poste===poste);
-  compatibles.sort((a,b)=>performance(b)-performance(a));
-  let joueur=compatibles[0];
-  if(joueur)disponibles.splice(disponibles.indexOf(joueur),1);
-  return joueur;
- });
+document.getElementById("activeTable").innerHTML=active.map(p=>`
+<tr>
+<td><b>${safe(p.name)}</b></td><td>${p.pos}</td><td>${p.rating}</td>
+<td>${p.matches}</td><td>${p.goals}</td><td>${p.assists}</td>
+<td>${Number(p.average).toFixed(1)}/10</td>
+<td>
+<button class="action small" onclick="editPlayer(${p.id})">Modifier</button>
+<button class="action small" onclick="sendOnLoan(${p.id})">Prêter</button>
+<button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button>
+</td></tr>`).join("");
 
- let lignes=formation==="433"
- ?[[onze[8],onze[9],onze[10]],[onze[5],onze[6],onze[7]],[onze[1],onze[2],onze[3],onze[4]],[onze[0]]]
- :formation==="442"
- ?[[onze[9],onze[10]],[onze[5],onze[6],onze[7],onze[8]],[onze[1],onze[2],onze[3],onze[4]],[onze[0]]]
- :[[onze[7],onze[8],onze[9]],[onze[5],onze[6]],[onze[1],onze[2],onze[3],onze[4]],[onze[0]]];
+document.getElementById("loanTable").innerHTML=loans.map(p=>`
+<tr>
+<td><b>${safe(p.name)}</b></td><td>${p.pos}</td><td>${p.rating}</td>
+<td>${safe(p.club||"Non renseigné")}</td>
+<td><button class="action small" onclick="recall(${p.id})">Rappeler</button>
+<button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button></td>
+</tr>`).join("");
 
- document.getElementById("terrain").innerHTML=lignes.map(l=>`
- <div class="pitchrow">${l.map(j=>j?`
- <div class="player"><b>${j.nom}</b><small>${j.poste}</small><span>${moyenne(j).toFixed(1)}</span></div>
- `:`<div class="player">Poste libre</div>`).join("")}</div>`).join("");
-
- document.getElementById("banc").innerHTML=disponibles
- .sort((a,b)=>performance(b)-performance(a))
- .slice(0,7).map(j=>`<div><b>${j.nom}</b><br><small>${j.poste} · ${moyenne(j).toFixed(1)}/10</small></div>`).join("");
+document.getElementById("statsCards").innerHTML=players.map(p=>`
+<div class="player-card">
+<h3>${safe(p.name)}</h3>
+<div class="muted">${p.pos} · Note FC 27 : ${p.rating} · ${p.status==="loan"?"Prêté":"Effectif"}</div>
+<p>Matchs : ${p.matches} | Buts : ${p.goals} | Passes : ${p.assists}</p>
+<p>Moyenne : ${Number(p.average).toFixed(1)}/10</p>
+<button class="action small" onclick="editPlayer(${p.id})">Modifier les stats</button>
+</div>`).join("");
 }
 
-function performance(j){
- return moyenne(j)*10*.7+j.gen*.3;
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-afficher();
-composer();
-statistiques();
+const formations={
+"433":[["BU"],["AG","MC","MC","MC","AD"],["DG","DC","DC","DD"],["G"]],
+"4231":[["BU"],["AG","MOC","AD"],["MDC","MC"],["DG","DC","DC","DD"],["G"]],
+"442":[["BU","BU"],["MG","MC","MC","AD"],["DG","DC","DC","DD"],["G"]],
+"352":[["BU","BU"],["MG","MC","MOC","MC","AD"],["DC","DC","DC"],["G"]],
+"343":[["BU","BU","BU"],["MG","MC","MC","AD"],["DC","DC","DC"],["G"]]
+};
+
+function makeTeam(){
+let active=players.filter(p=>p.status==="active");
+let used=new Set();
+let formation=formations[document.getElementById("formation").value];
+let html="";
+formation.forEach((line,index)=>{
+html+='<div class="pitch-line">';
+line.forEach(pos=>{
+let candidates=active.filter(p=>p.pos===pos&&!used.has(p.id))
+.sort((a,b)=>score(b)-score(a));
+let chosen=candidates[0];
+if(chosen)used.add(chosen.id);
+html+=`<div class="position"><b>${pos}</b><br>${chosen?safe(chosen.name):"Poste libre"}<br>
+${chosen?`<small>${chosen.rating} GEN</small>`:""}
+<select onchange="changePosition(${chosen?chosen.id:"null"},this.value)">
+<option value="">Choisir joueur</option>
+${active.filter(p=>!used.has(p.id)||p.id===chosen?.id).map(p=>`<option value="${p.id}" ${chosen?.id===p.id?"selected":""}>${safe(p.name)}</option>`).join("")}
+</select></div>`;
+});
+html+="</div>";
+});
+document.getElementById("pitch").innerHTML=html;
+
+let substitutes=active.filter(p=>!used.has(p.id)).sort((a,b)=>score(b)-score(a)).slice(0,7);
+document.getElementById("subs").innerHTML=substitutes.map(p=>`
+<div class="player-card"><b>${safe(p.name)}</b><p>${p.pos} · ${p.rating} GEN</p></div>`).join("");
+}
+
+function score(p){
+return p.rating+(Number(p.average)||0)*1.5+(Number(p.goals)||0)*0.03+(Number(p.assists)||0)*0.02;
+}
+
+function changePosition(oldId,newId){
+if(!newId)return;
+let p=players.find(x=>x.id===Number(newId));
+if(!p)return;
+makeTeam();
+}
+
+render();
 </script>
 </body>
 </html>
