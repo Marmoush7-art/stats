@@ -26,26 +26,6 @@ button.small{padding:6px 9px;font-size:12px}
 table{width:100%;border-collapse:collapse;min-width:750px}
 th,td{padding:10px;border-bottom:1px solid #31566b;text-align:left}
 th{color:#83d0f7}
-.counter{
- display:flex;
- align-items:center;
- gap:5px;
-}
-.counter button{
- background:#6cabd0;
- color:#071923;
- border:0;
- border-radius:5px;
- width:27px;
- height:27px;
- font-weight:bold;
- cursor:pointer;
-}
-.counter span{
- min-width:28px;
- text-align:center;
- font-weight:bold;
-}
 .table-wrap{overflow-x:auto}
 .player-card{background:#19445b;padding:12px;border-radius:8px;margin:8px 0}
 .player-card h3{margin:0 0 8px}
@@ -56,7 +36,11 @@ th{color:#83d0f7}
 .pitch-line{display:flex;justify-content:space-around;gap:8px;margin:18px 0;flex-wrap:wrap}
 .position{background:#e5f6ec;color:#123b2b;padding:10px;border-radius:8px;text-align:center;min-width:110px;max-width:150px;flex:1}
 .position select{background:white;color:#123b2b;border-color:#aaa;font-size:12px}
+.counter{display:flex;align-items:center;gap:5px}
+.counter button{background:#6cabd0;color:#071923;border:0;border-radius:5px;width:27px;height:27px;font-weight:bold;cursor:pointer}
+.counter span{min-width:28px;text-align:center;font-weight:bold}
 section{margin-bottom:20px}
+.score{color:#83d0f7;font-weight:bold}
 </style>
 </head>
 <body>
@@ -97,7 +81,7 @@ section{margin-bottom:20px}
 
 <section id="effectif" class="hidden">
 <h2>Effectif principal</h2>
-<p class="muted">Clique sur un joueur pour modifier ses statistiques.</p>
+<p class="muted">Utilise les flèches pour modifier les performances des joueurs.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Joueur</th><th>Poste</th><th>Note FC 27</th><th>Matchs</th><th>Buts</th><th>Passes</th><th>Moyenne</th><th>Action</th></tr></thead>
@@ -133,10 +117,21 @@ section{margin-bottom:20px}
 <option value="352">3-5-2</option>
 <option value="343">3-4-3</option>
 </select>
-<button class="action" onclick="makeTeam()">Générer le meilleur XI</button>
+<button class="action" onclick="makeTeam()">Générer la composition</button>
+<label style="display:inline-flex;align-items:center;gap:8px;margin-left:10px">
+<input type="checkbox" id="autoUpdate" checked style="width:auto" onchange="makeTeam()">
+Actualiser automatiquement
+</label>
+<p class="muted">Score de sélection : 40 % note générale, 40 % moyenne des matchs, 20 % buts et passes décisives.</p>
 </div>
+
+<div class="panel">
+<h3>⭐ Meilleur onze</h3>
+<div id="teamScore" class="muted"></div>
 <div class="pitch" id="pitch"></div>
-<h2>Remplaçants</h2>
+</div>
+
+<h2>Les 7 remplaçants</h2>
 <div id="subs" class="grid"></div>
 </section>
 
@@ -193,7 +188,6 @@ const initialPlayers = [
 ["Jérémy Doku","AG",84,"active"],
 ["Allan","AD",77,"active"],
 ["Ryan McAidoo","AD",66,"active"],
-
 ["Jack Grealish","MG",82,"loan","Everton"],
 ["Omar Marmoush","AG",82,"loan","Tottenham"],
 ["Juma Bah","DC",73,"loan","FC Augsburg"],
@@ -223,6 +217,7 @@ matches:0,goals:0,assists:0,average:0
 function save(){
 localStorage.setItem("cityFC27",JSON.stringify(players));
 render();
+if(document.getElementById("autoUpdate")?.checked)makeTeam();
 }
 
 function showTab(id,btn){
@@ -233,35 +228,25 @@ btn.classList.add("active");
 if(id==="composition")makeTeam();
 }
 
-function editPlayer(id){
- const p=players.find(x=>x.id===id);
- if(!p)return;
-
- const field=prompt(
- "Quelle statistique modifier ?\n1 = Matchs\n2 = Buts\n3 = Passes décisives\n4 = Note moyenne",
- "1"
- );
-
- const fields={
-  "1":"matches",
-  "2":"goals",
-  "3":"assists",
-  "4":"average"
- };
-
- const key=fields[field];
- if(!key)return;
-
- const value=prompt("Nouvelle valeur :",p[key]);
- if(value===null)return;
-
- const number=Number(value);
- if(!Number.isFinite(number)||number<0)return;
- if(key==="average"&&number>10)return;
-
- p[key]=number;
- save();
+function counter(id,field,value){
+return `
+<div class="counter">
+<button onclick="changeStat(${id},'${field}',-1)">▼</button>
+<span>${Number(value).toFixed(field==='average'?1:0)}</span>
+<button onclick="changeStat(${id},'${field}',1)">▲</button>
+</div>`;
 }
+
+function changeStat(id,field,amount){
+const p=players.find(x=>x.id===id);
+if(!p)return;
+let value=Number(p[field])+amount;
+if(field==='average')value=Math.max(0,Math.min(10,value));
+else value=Math.max(0,value);
+p[field]=value;
+save();
+}
+
 function removePlayer(id){
 if(confirm("Supprimer définitivement ce joueur ?")){
 players=players.filter(p=>p.id!==id);
@@ -316,129 +301,139 @@ matches:0,goals:0,assists:0,average:0
 save();
 }
 
-function counter(id,field,value){
- return `
- <div class="counter">
- <button onclick="changeStat(${id},'${field}',-1)">▼</button>
- <span>${Number(value).toFixed(field==='average'?1:0)}</span>
- <button onclick="changeStat(${id},'${field}',1)">▲</button>
- </div>`;
-}
-
-function changeStat(id,field,amount){
- const p=players.find(x=>x.id===id);
- if(!p)return;
-
- let value=Number(p[field])+amount;
-
- if(field==='average'){
-  value=Math.max(0,Math.min(10,value));
- }else{
-  value=Math.max(0,value);
- }
-
- p[field]=value;
- save();
-}
-
-function render(){
- let active=players.filter(p=>p.status==="active");
- let loans=players.filter(p=>p.status==="loan");
-
- document.getElementById("total").textContent=players.length;
- document.getElementById("actifs").textContent=active.length;
- document.getElementById("pretesCount").textContent=loans.length;
- document.getElementById("buts").textContent=players.reduce((s,p)=>s+p.goals,0);
- document.getElementById("passes").textContent=players.reduce((s,p)=>s+p.assists,0);
-
- document.getElementById("activeTable").innerHTML=active.map(p=>`
- <tr>
- <td><b>${safe(p.name)}</b></td>
- <td>${p.pos}</td>
- <td>${p.rating}</td>
- <td>${counter(p.id,'matches',p.matches)}</td>
- <td>${counter(p.id,'goals',p.goals)}</td>
- <td>${counter(p.id,'assists',p.assists)}</td>
- <td>${counter(p.id,'average',p.average)}</td>
- <td>
- <button class="action small" onclick="sendOnLoan(${p.id})">Prêter</button>
- <button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button>
- </td>
- </tr>`).join("");
-
- document.getElementById("loanTable").innerHTML=loans.map(p=>`
- <tr>
- <td><b>${safe(p.name)}</b></td>
- <td>${p.pos}</td>
- <td>${p.rating}</td>
- <td>${safe(p.club||"Non renseigné")}</td>
- <td>
- <button class="action small" onclick="recall(${p.id})">Rappeler</button>
- <button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button>
- </td>
- </tr>`).join("");
-
- document.getElementById("statsCards").innerHTML=players.map(p=>`
- <div class="player-card">
- <h3>${safe(p.name)}</h3>
- <div class="muted">${p.pos} · Note FC 27 : ${p.rating}</div>
- <p>Matchs : ${p.matches} | Buts : ${p.goals} | Passes : ${p.assists}</p>
- <p>Moyenne : ${Number(p.average).toFixed(1)}/10</p>
- </div>`).join("");
-}
-
 function safe(s){
 return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
+function render(){
+let active=players.filter(p=>p.status==="active");
+let loans=players.filter(p=>p.status==="loan");
+document.getElementById("total").textContent=players.length;
+document.getElementById("actifs").textContent=active.length;
+document.getElementById("pretesCount").textContent=loans.length;
+document.getElementById("buts").textContent=players.reduce((s,p)=>s+p.goals,0);
+document.getElementById("passes").textContent=players.reduce((s,p)=>s+p.assists,0);
+
+document.getElementById("activeTable").innerHTML=active.map(p=>`
+<tr>
+<td><b>${safe(p.name)}</b></td><td>${p.pos}</td><td>${p.rating}</td>
+<td>${counter(p.id,'matches',p.matches)}</td>
+<td>${counter(p.id,'goals',p.goals)}</td>
+<td>${counter(p.id,'assists',p.assists)}</td>
+<td>${counter(p.id,'average',p.average)}</td>
+<td>
+<button class="action small" onclick="sendOnLoan(${p.id})">Prêter</button>
+<button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button>
+</td></tr>`).join("");
+
+document.getElementById("loanTable").innerHTML=loans.map(p=>`
+<tr>
+<td><b>${safe(p.name)}</b></td><td>${p.pos}</td><td>${p.rating}</td>
+<td>${safe(p.club||"Non renseigné")}</td>
+<td><button class="action small" onclick="recall(${p.id})">Rappeler</button>
+<button class="action danger small" onclick="removePlayer(${p.id})">Supprimer</button></td>
+</tr>`).join("");
+
+document.getElementById("statsCards").innerHTML=players.map(p=>`
+<div class="player-card">
+<h3>${safe(p.name)}</h3>
+<div class="muted">${p.pos} · Note FC 27 : ${p.rating} · ${p.status==="loan"?"Prêté":"Effectif"}</div>
+<p>Matchs : ${p.matches} | Buts : ${p.goals} | Passes : ${p.assists}</p>
+<p>Moyenne : ${Number(p.average).toFixed(1)}/10</p>
+</div>`).join("");
+}
+
+// FORMATIONS : chaque poste est une place à attribuer.
 const formations={
-"433":[["BU"],["AG","MC","MC","MC","AD"],["DG","DC","DC","DD"],["G"]],
-"4231":[["BU"],["AG","MOC","AD"],["MDC","MC"],["DG","DC","DC","DD"],["G"]],
+"433":[["AG","BU","AD"],["MC","MDC","MC"],["DG","DC","DC","DD"],["G"]],
+"4231":[["AG","BU","AD"],["MC","MDC"],["MOC"],["DG","DC","DC","DD"],["G"]],
 "442":[["BU","BU"],["MG","MC","MC","AD"],["DG","DC","DC","DD"],["G"]],
 "352":[["BU","BU"],["MG","MC","MOC","MC","AD"],["DC","DC","DC"],["G"]],
-"343":[["BU","BU","BU"],["MG","MC","MC","AD"],["DC","DC","DC"],["G"]]
+"343":[["AG","BU","AD"],["MG","MC","MC","AD"],["DC","DC","DC"],["G"]]
 };
 
+// Postes compatibles : les joueurs peuvent dépanner à un poste proche.
+const compatibility={
+G:["G"],
+DC:["DC"],
+DG:["DG","DD","DC"],
+DD:["DD","DG","DC"],
+MDC:["MDC","MC","DC"],
+MC:["MC","MDC","MOC"],
+MOC:["MOC","MC","AD","AG"],
+MG:["MG","AG","DG"],
+AG:["AG","MG","BU"],
+AD:["AD","MG","BU"],
+BU:["BU","AG","AD"]
+};
+
+// Score de performance sur 100.
+// La note moyenne est ramenée sur 100.
+// Les buts et passes ajoutent un bonus plafonné.
+function score(p){
+const general=Number(p.rating)||0;
+const average=Number(p.average)||0;
+const performance=average*10;
+const contribution=Math.min(100,(Number(p.goals)||0)*3+(Number(p.assists)||0)*2);
+return general*.40+performance*.40+contribution*.20;
+}
+
 function makeTeam(){
-let active=players.filter(p=>p.status==="active");
-let used=new Set();
-let formation=formations[document.getElementById("formation").value];
+const active=players.filter(p=>p.status==="active");
+const formation=formations[document.getElementById("formation").value];
+const used=new Set();
 let html="";
-formation.forEach((line,index)=>{
+let selected=[];
+
+formation.forEach(line=>{
 html+='<div class="pitch-line">';
 line.forEach(pos=>{
-let candidates=active.filter(p=>p.pos===pos&&!used.has(p.id))
-.sort((a,b)=>score(b)-score(a));
+let candidates=active.filter(p=>
+!used.has(p.id)&&compatibility[pos].includes(p.pos)
+).sort((a,b)=>score(b)-score(a));
+
 let chosen=candidates[0];
-if(chosen)used.add(chosen.id);
-html+=`<div class="position"><b>${pos}</b><br>${chosen?safe(chosen.name):"Poste libre"}<br>
-${chosen?`<small>${chosen.rating} GEN</small>`:""}
-<select onchange="changePosition(${chosen?chosen.id:"null"},this.value)">
-<option value="">Choisir joueur</option>
-${active.filter(p=>!used.has(p.id)||p.id===chosen?.id).map(p=>`<option value="${p.id}" ${chosen?.id===p.id?"selected":""}>${safe(p.name)}</option>`).join("")}
-</select></div>`;
+if(chosen){
+used.add(chosen.id);
+selected.push(chosen);
+}
+html+=`
+<div class="position">
+<b>${pos}</b><br>
+${chosen?safe(chosen.name):"Poste libre"}<br>
+${chosen?`<small>${chosen.rating} GEN</small><br><small class="score">Score ${score(chosen).toFixed(1)}</small>`:""}
+</div>`;
 });
 html+="</div>";
 });
+
 document.getElementById("pitch").innerHTML=html;
 
-let substitutes=active.filter(p=>!used.has(p.id)).sort((a,b)=>score(b)-score(a)).slice(0,7);
+let averageScore=selected.length?
+selected.reduce((sum,p)=>sum+score(p),0)/selected.length:0;
+
+document.getElementById("teamScore").textContent=
+selected.length+" titulaires sélectionnés · Score moyen : "+averageScore.toFixed(1)+"/100";
+
+const substitutes=active.filter(p=>!used.has(p.id))
+.sort((a,b)=>score(b)-score(a)).slice(0,7);
+
 document.getElementById("subs").innerHTML=substitutes.map(p=>`
-<div class="player-card"><b>${safe(p.name)}</b><p>${p.pos} · ${p.rating} GEN</p></div>`).join("");
-}
+<div class="player-card">
+<h3>${safe(p.name)}</h3>
+<p>${p.pos} · Note générale ${p.rating}</p>
+<p class="score">Score de sélection : ${score(p).toFixed(1)}/100</p>
+<p class="muted">${p.matches} matchs · ${p.goals} buts · ${p.assists} passes · Moyenne ${Number(p.average).toFixed(1)}/10</p>
+</div>`).join("");
 
-function score(p){
-return p.rating+(Number(p.average)||0)*1.5+(Number(p.goals)||0)*0.03+(Number(p.assists)||0)*0.02;
+if(substitutes.length===0){
+document.getElementById("subs").innerHTML="<p>Aucun remplaçant disponible.</p>";
 }
-
-function changePosition(oldId,newId){
-if(!newId)return;
-let p=players.find(x=>x.id===Number(newId));
-if(!p)return;
-makeTeam();
 }
 
 render();
+makeTeam();
 </script>
+
 </body>
 </html>
