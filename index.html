@@ -4,206 +4,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manchester City | Career Manager FC 27</title>
+<title>Manchester City - FC 27 Career</title>
 
 <style>
-:root {
-  --blue:#6cabdd;
-  --dark:#071b32;
-  --navy:#0d2744;
-  --panel:#132f4d;
-  --light:#e9f5ff;
-  --green:#36d48b;
-  --red:#ff626b;
-  --grey:#a9bacb;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071b2b;
+ color:white;
+ font-family:Arial,sans-serif;
 }
-
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  background:#081a2e;
-  color:white;
-  font-family:Arial,sans-serif;
+header{
+ background:#6ccee4;
+ color:#071b2b;
+ padding:25px;
+ text-align:center;
 }
-
-header {
-  background:linear-gradient(120deg,#65b5e5,#b6e0f6);
-  color:#09233c;
-  padding:25px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
+header h1{margin:0;font-size:30px}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ background:#102f45;
+ gap:8px;
+ padding:12px;
 }
-
-.logo {
-  font-size:27px;
-  font-weight:900;
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:7px;
+ padding:10px 15px;
+ font-weight:bold;
 }
-
-header small {font-weight:bold;letter-spacing:2px}
-
-.container {
-  max-width:1500px;
-  margin:auto;
-  padding:25px 3%;
+nav button{background:#1b4963;color:white}
+nav button.active{background:#70d5eb;color:#071b2b}
+main{max-width:1200px;margin:25px auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:#12364d;
+ padding:18px;
+ border-radius:12px;
+ margin-bottom:18px;
 }
-
-h2 {color:#8dcaf0;margin-top:30px}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:15px;
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
 }
-
-.card {
-  background:var(--panel);
-  border-radius:12px;
-  padding:20px;
-  border:1px solid #284965;
+.stat{
+ background:#0b283c;
+ padding:15px;
+ border-radius:9px;
+ text-align:center;
 }
-
-.card small {color:#b4c9dc}
-.card strong {
-  display:block;
-  font-size:27px;
-  margin-top:12px;
-  color:#91d3ff;
+.stat strong{display:block;font-size:25px;color:#75d8ec}
+input,select{
+ background:#071b2b;
+ color:white;
+ border:1px solid #477087;
+ border-radius:6px;
+ padding:8px;
+ max-width:100%;
 }
-
-.toolbar {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:20px 0;
+table{width:100%;border-collapse:collapse;min-width:800px}
+th,td{padding:10px;border-bottom:1px solid #34566a;text-align:left}
+th{color:#8ce5f4}
+.table{overflow-x:auto}
+.primary{background:#70d5eb;color:#071b2b}
+.danger{background:#a94343;color:white}
+.pitch{
+ background:#19704c;
+ border:3px solid #a1e5b9;
+ border-radius:12px;
+ padding:20px;
 }
-
-input,select,button {
-  border-radius:6px;
-  padding:10px;
-  border:1px solid #42627e;
-  background:#102a46;
-  color:white;
-  font-size:13px;
+.pitchrow{
+ display:flex;
+ justify-content:space-around;
+ gap:8px;
+ margin:22px 0;
+ flex-wrap:wrap;
 }
-
-input {min-width:65px;width:100%}
-button {
-  cursor:pointer;
-  background:#6cabdd;
-  color:#09233c;
-  font-weight:bold;
-  border:none;
-  padding:12px 17px;
+.player{
+ background:#0a3b32;
+ border:1px solid #b1f2c9;
+ border-radius:8px;
+ padding:10px;
+ text-align:center;
+ min-width:90px;
 }
-button:hover {filter:brightness(1.12)}
-button.danger {background:#d94d5a;color:white}
-button.secondary {background:#294761;color:white}
-
-.table-wrap {
-  overflow-x:auto;
-  background:var(--panel);
-  border-radius:12px;
-  border:1px solid #284965;
+.player b{display:block;font-size:12px}
+.player span{color:#a7f3c1;font-weight:bold}
+.bench{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
 }
-
-table {
-  border-collapse:collapse;
-  width:100%;
-  min-width:1250px;
-}
-
-th {
-  background:#1b4162;
-  color:#a9d9f8;
-  font-size:11px;
-  text-transform:uppercase;
-  padding:14px 9px;
-  text-align:left;
-}
-
-td {
-  padding:9px;
-  border-bottom:1px solid #28445e;
-  font-size:12px;
-}
-
-td input {width:75px}
-td:first-child input {width:135px}
-
-tr:hover {background:#1b3c59}
-
-.trend {
-  font-size:18px;
-  font-weight:bold;
-  white-space:nowrap;
-}
-.up {color:var(--green)}
-.down {color:var(--red)}
-.stable {color:#c4cbd2}
-
-.section {
-  margin-top:35px;
-}
-
-.progress {
-  height:9px;
-  background:#29445d;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:10px;
-}
-
-.progress div {
-  height:100%;
-  background:var(--blue);
-}
-
-footer {
-  text-align:center;
-  padding:30px;
-  color:#839bb1;
-  font-size:12px;
-}
-
-@media(max-width:600px) {
-  header {padding:20px}
-  .container {padding:15px}
-}
-
-.player-name {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:175px;
-}
-
-.player-photo {
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  object-fit:cover;
-  border:2px solid #6cabdd;
-  background:#29445d;
-}
-  
-th.sortable {
-  cursor:pointer;
-  user-select:none;
-  transition:background .2s;
-}
-
-th.sortable:hover {
-  background:#28618b;
-}
-
-.sort-arrow {
-  color:#8dcaf0;
-  margin-left:5px;
-  font-size:14px;
+.bench div{background:#0b283c;padding:12px;border-radius:8px}
+@media(max-width:650px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .bench{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -211,469 +112,228 @@ th.sortable:hover {
 <body>
 
 <header>
-  <div>
-    <div class="logo">🏆 MANCHESTER CITY</div>
-    <small>CAREER MANAGER • FC 27</small>
-  </div>
-  <div>
-    <strong>SAISON 2026 / 2027</strong><br>
-    <small>THE CITIZENS PROJECT</small>
-  </div>
+ <h1>🔵 MANCHESTER CITY</h1>
+ <p>FC 27 - MODE CARRIÈRE MANAGER</p>
 </header>
 
-<div class="container">
+<nav>
+ <button class="active" onclick="page('accueil',this)">Accueil</button>
+ <button onclick="page('effectif',this)">Effectif</button>
+ <button onclick="page('composition',this)">Composition</button>
+ <button onclick="page('mercato',this)">Mercato</button>
+</nav>
 
-  <h2>📊 Tableau de bord</h2>
+<main>
 
+<section id="accueil" class="page active">
+ <div class="card">
+  <h2>Tableau de bord</h2>
   <div class="stats">
-    <div class="card">
-      <small>Joueurs dans l'effectif</small>
-      <strong id="total">0</strong>
-    </div>
-    <div class="card">
-      <small>Valeur totale</small>
-      <strong id="market">0 M€</strong>
-    </div>
-    <div class="card">
-      <small>Général moyen</small>
-      <strong id="average">0</strong>
-    </div>
-    <div class="card">
-      <small>Moral moyen</small>
-      <strong id="morale">0%</strong>
-    </div>
-    <div class="card">
-      <small>Note moyenne</small>
-      <strong id="rating">0</strong>
-    </div>
+   <div class="stat"><strong id="nbJoueurs">0</strong>Joueurs actifs</div>
+   <div class="stat"><strong id="nbMatchs">0</strong>Matchs joués</div>
+   <div class="stat"><strong id="nbButs">0</strong>Buts</div>
+   <div class="stat"><strong id="nbPasses">0</strong>Passes D</div>
   </div>
+ </div>
+ <div class="card">
+  <h2>Bienvenue dans ta carrière !</h2>
+  <p>Gère tes joueurs, tes statistiques, tes transferts et ta composition automatiquement.</p>
+ </div>
+</section>
 
-  <div class="section">
-    <h2>👥 Effectif professionnel</h2>
-
-    <div class="toolbar">
-      <input id="search" placeholder="🔎 Rechercher un joueur..." oninput="render()">
-
-      <select id="filter" onchange="render()">
-        <option value="">Tous les postes</option>
-        <option value="G">Gardiens</option>
-        <option value="DC">Défenseurs centraux</option>
-        <option value="DD">Arrières droits</option>
-        <option value="DG">Arrières gauches</option>
-        <option value="MDC">Milieux défensifs</option>
-        <option value="MC">Milieux centraux</option>
-        <option value="MOC">Milieux offensifs</option>
-        <option value="AD">Ailiers droits</option>
-        <option value="AG">Ailiers gauches</option>
-        <option value="BU">Buteurs</option>
-      </select>
-
-      <button onclick="addPlayer()">+ Ajouter un joueur</button>
-      <button class="secondary" onclick="exportData()">Exporter JSON</button>
-      <button class="secondary" onclick="document.getElementById('importFile').click()">Importer JSON</button>
-      <input type="file" id="importFile" accept=".json" hidden onchange="importData(event)">
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-<tr>
-  <th class="sortable" onclick="sortPlayers('name')">Joueur ↕</th>
-  <th class="sortable" onclick="sortPlayers('pos')">Poste ↕</th>
-  <th class="sortable" onclick="sortPlayers('age')">Âge ↕</th>
-  <th class="sortable" onclick="sortPlayers('ovr')">Général ↕</th>
-  <th>Évolution GEN</th>
-  <th class="sortable" onclick="sortPlayers('value')">Valeur ↕</th>
-  <th>Évolution valeur</th>
-  <th class="sortable" onclick="sortPlayers('morale')">Moral ↕</th>
-  <th>Évolution moral</th>
-  <th class="sortable" onclick="sortPlayers('apps')">Matchs ↕</th>
-  <th class="sortable" onclick="sortPlayers('g')">Buts ↕</th>
-  <th class="sortable" onclick="sortPlayers('a')">Passes D. ↕</th>
-  <th class="sortable" onclick="sortPlayers('rating')">Note ↕</th>
-  <th class="sortable" onclick="sortPlayers('contract')">Contrat ↕</th>
-  <th>Action</th>
-</tr>
-</thead>
-        <tbody id="players"></tbody>
-      </table>
-    </div>
+<section id="effectif" class="page">
+ <div class="card">
+  <h2>Effectif et statistiques</h2>
+  <input id="recherche" placeholder="Rechercher un joueur..." oninput="afficher()">
+  <br><br>
+  <button class="primary" onclick="ajouter()">+ Ajouter un joueur</button>
+  <div class="table">
+   <table>
+    <thead>
+     <tr>
+      <th>Joueur</th><th>Poste</th><th>GÉN</th>
+      <th>Matchs</th><th>Buts</th><th>Passes D</th>
+      <th>Note moyenne</th><th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="liste"></tbody>
+   </table>
   </div>
+ </div>
+</section>
 
-  <div class="section">
-    <h2>📈 État de l'effectif</h2>
-    <div class="stats">
-      <div class="card">
-        <small>Joueurs en progression</small>
-        <strong class="up" id="improving">0 ↑</strong>
-      </div>
-      <div class="card">
-        <small>Joueurs stables</small>
-        <strong id="unchanged">0 →</strong>
-      </div>
-      <div class="card">
-        <small>Joueurs en régression</small>
-        <strong class="down" id="declining">0 ↓</strong>
-      </div>
-    </div>
+<section id="composition" class="page">
+ <div class="card">
+  <h2>Composition automatique</h2>
+  <select id="formation" onchange="composer()">
+   <option value="433">4-3-3</option>
+   <option value="4231">4-2-3-1</option>
+   <option value="442">4-4-2</option>
+  </select>
+  <div class="pitch" id="terrain"></div>
+ </div>
+ <div class="card">
+  <h2>Les 7 remplaçants</h2>
+  <div class="bench" id="banc"></div>
+ </div>
+</section>
+
+<section id="mercato" class="page">
+ <div class="card">
+  <h2>Mercato</h2>
+  <p>Ajoute des recrues, retire des joueurs ou rappelle tes joueurs prêtés.</p>
+  <button class="primary" onclick="ajouter()">+ Recruter un joueur</button>
+  <div class="table">
+   <table>
+    <thead><tr><th>Joueur</th><th>Poste</th><th>Statut</th><th>Action</th></tr></thead>
+    <tbody id="mercatoListe"></tbody>
+   </table>
   </div>
+ </div>
+</section>
 
-  <div class="section">
-    <h2>🎯 Objectifs du club</h2>
-    <div class="stats">
-      <div class="card">
-        <small>Objectif championnat</small>
-        <strong>1er</strong>
-        <div class="progress"><div style="width:80%"></div></div>
-      </div>
-      <div class="card">
-        <small>Objectif Ligue des Champions</small>
-        <strong>Vainqueur</strong>
-        <div class="progress"><div style="width:50%"></div></div>
-      </div>
-      <div class="card">
-        <small>Objectif FA Cup</small>
-        <strong>Vainqueur</strong>
-        <div class="progress"><div style="width:60%"></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <button class="danger" onclick="resetData()">Réinitialiser toutes les données</button>
-  </div>
-
-</div>
-
-<footer>
-  MANCHESTER CITY CAREER MANAGER • FC 27<br>
-  Tableau de gestion personnel • Données modifiables
-</footer>
+</main>
 
 <script>
+const cle="city_fc27_career";
 
-// =====================================
-// DONNEES DES JOUEURS
-// =====================================
-
-// Les chiffres ci-dessous sont des exemples de départ.
-// Tu peux modifier tous les joueurs et toutes les statistiques.
-
-const initialPlayers = [
- {name:"Gianluigi Donnarumma",pos:"G",age:27,ovr:89,prevOvr:89,value:88M €,prevValue:88M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2030},
- {name:"Geronimo Rulli",pos:"G",age:34,ovr:80,prevOvr:80,value:8M €,prevValue:8M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2028},
- {name:"Marcus Bettinelli",pos:"G",age:34,ovr:69,prevOvr:69,value:0.625M €,prevValue:0.625M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2027},
- {name:"Rayan Ait-Nouri",pos:"DG",age:25,ovr:81,prevOvr:81,value:31.5M €,prevValue:31.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2030},
- {name:"Kaden Braithwaite",pos:"DC",age:18,ovr:65,prevOvr:65,value:1.7M €,prevValue:1.7M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2028},
- {name:"Ruben Dias",pos:"DC",age:29,ovr:87,prevOvr:87,value:78M €,prevValue:78M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2029},
- {name:"Marc Guéhi",pos:"DC",age:25,ovr:85,prevOvr:85,value:56.5M €,prevValue:56.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
- {name:"Josko Gvardiol",pos:"DC",age:24,ovr:85,prevOvr:85,value:66M €,prevValue:66M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
- {name:"Abdukodir Khusanov",pos:"DC",age:22,ovr:82,prevOvr:82,value:42.5M €,prevValue:42.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
- {name:"Rico Lewis",pos:"DD",age:22,ovr:77,prevOvr:77,value:16M €,prevValue:16M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2030},
- {name:"Matheus Nunes",pos:"DD",age:28,ovr:83,prevOvr:83,value:38M €,prevValue:38M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2028},
- {name:"Vitor Reis",pos:"DC",age:20,ovr:76,prevOvr:76,value:15.5M €,prevValue:15.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2029},
- {name:"Elliot Anderson",pos:"MDC",age:24,ovr:84,prevOvr:84,value:52M €,prevValue:52M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
- {name:"Ayyoub Bouaddi",pos:"MDC",age:19,ovr:80,prevOvr:80,value:42M €,prevValue:42M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
- {name:"Rayan Cherki",pos:"MOC",age:23,ovr:86,prevOvr:86,value:99M €,prevValue:99M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2030},
- {name:"Enzo Fernandez",pos:"MC",age:25,ovr:86,prevOvr:86,value:84.5M €,prevValue:84.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
- {name:"Phil Foden",pos:"MOC",age:26,ovr:84,prevOvr:84,value:58M €,prevValue:58M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2030},
- {name:"Matéo Kovacic",pos:"MC",age:32,ovr:81,prevOvr:81,value:25.5M €,prevValue:25.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2027},
- {name:"Nico O'Reilly",pos:"MC",age:21,ovr:83,prevOvr:83,value:49.5M €,prevValue:49.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2030},
- {name:"Floyd Samba",pos:"MC",age:17,ovr:64,prevOvr:64,value:1.5M €,prevValue:1.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2028},
- {name:"Allan",pos:"AD",age:22,ovr:77,prevOvr:77,value:21.5M €,prevValue:21.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
- {name:"Jeremy Doku",pos:"AG",age:24,ovr:84,prevOvr:84,value:57.5M €,prevValue:57.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
- {name:"Erling Haaland",pos:"BU",age:26,ovr:91,prevOvr:91,value:167M €,prevValue:167M €,morale:96,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2034},
- {name:"Ryan McAidoo",pos:"AD",age:18,ovr:66,prevOvr:66,value:2.2M €,prevValue:2.2M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2028},
- {name:"Iliman Ndiaye",pos:"AD",age:26,ovr:82,prevOvr:82,value:36M €,prevValue:36M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
- {name:"Antoine Semenyo",pos:"AD",age:26,ovr:85,prevOvr:85,value:63.5M €,prevValue:63.5M €,morale:80,prevMorale:80,apps:0,g:0,a:0,rating:0,contract:2031},
+let joueurs=JSON.parse(localStorage.getItem(cle)||"null")||[
+ {nom:"Erling Haaland",poste:"ST",gen:91,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Phil Foden",poste:"CAM",gen:88,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Rayan Cherki",poste:"RW",gen:86,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Jérémy Doku",poste:"LW",gen:84,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Rúben Dias",poste:"CB",gen:86,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Joško Gvardiol",poste:"CB",gen:85,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Gianluigi Donnarumma",poste:"GK",gen:88,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Matheus Nunes",poste:"RB",gen:83,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Nico O'Reilly",poste:"LB",gen:83,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Enzo Fernández",poste:"CM",gen:86,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Elliot Anderson",poste:"CDM",gen:85,matchs:0,buts:0,passes:0,note:0,pret:false},
+ {nom:"Jack Grealish",poste:"LW",gen:82,matchs:0,buts:0,passes:0,note:0,pret:true},
+ {nom:"Omar Marmoush",poste:"ST",gen:82,matchs:0,buts:0,passes:0,note:0,pret:true}
 ];
 
-let players = JSON.parse(localStorage.getItem("cityCareer27")) || initialPlayers;
-
-const playerImages = {
-  "Erling Haaland": "static/images/haaland.jpg",
-  "Phil Foden": "static/images/foden.jpg",
-  "Gianluigi Donnarumma": "static/images/donnarumma.jpg",
-  "Ruben Dias": "static/images/ruben-dias.jpg",
-  "Josko Gvardiol": "static/images/gvardiol.jpg",
-  "Rico Lewis": "static/images/rico-lewis.jpg",
-  "Jeremy Doku": "static/images/doku.jpg",
-};
-
-players.forEach(p => {
-  if (!p.image) p.image = playerImages[p.name] || "";
-});
-
-localStorage.setItem("cityCareer27", JSON.stringify(players));
-
-// =====================================
-// SAUVEGARDE
-// =====================================
-
-function save() {
- localStorage.setItem("cityCareer27",JSON.stringify(players));
- render();
+function sauvegarder(){
+ localStorage.setItem(cle,JSON.stringify(joueurs));
+ afficher();
+ composer();
+ statistiques();
 }
 
-// =====================================
-// INDICATEURS AUTOMATIQUES
-// =====================================
-
-function trend(current,previous) {
- current = Number(current);
- previous = Number(previous);
-
- if(current > previous)
-   return '<span class="trend up">↑</span>';
-
- if(current < previous)
-   return '<span class="trend down">↓</span>';
-
- return '<span class="trend stable">→</span>';
+function page(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ btn.classList.add("active");
+ afficher();
+ composer();
 }
 
-// =====================================
-// MODIFICATION DES DONNEES
-// =====================================
-
-function edit(index,key,value) {
- players[index][key] = value;
- save();
+function moyenne(j){
+ return j.matchs>0?j.note:j.gen/10;
 }
 
-function field(index,key,value,type="number") {
- return `<input type="${type}" value="${value ?? ""}"
- onchange="edit(${index},'${key}',${type === "text" ? 'this.value' : 'this.value'})">`;
+function afficher(){
+ const q=document.getElementById("recherche").value.toLowerCase();
+ document.getElementById("liste").innerHTML=joueurs
+ .filter(j=>j.nom.toLowerCase().includes(q))
+ .map((j,i)=>`
+ <tr>
+ <td>${j.nom}${j.pret?" 🟡":""}</td>
+ <td>${j.poste}</td>
+ <td>${j.gen}</td>
+ <td><input type="number" min="0" value="${j.matchs}" onchange="modifier(${i},'matchs',this.value)"></td>
+ <td><input type="number" min="0" value="${j.buts}" onchange="modifier(${i},'buts',this.value)"></td>
+ <td><input type="number" min="0" value="${j.passes}" onchange="modifier(${i},'passes',this.value)"></td>
+ <td><input type="number" min="0" max="10" step=".1" value="${j.note}" onchange="modifier(${i},'note',this.value)"></td>
+ <td><button class="danger" onclick="supprimer(${i})">Retirer</button></td>
+ </tr>`).join("");
+
+ document.getElementById("mercatoListe").innerHTML=joueurs.map((j,i)=>`
+ <tr><td>${j.nom}</td><td>${j.poste}</td>
+ <td>${j.pret?"Prêté":"Actif"}</td>
+ <td>
+ <button onclick="pret(${i})">${j.pret?"Rappeler":"Prêter"}</button>
+ <button class="danger" onclick="supprimer(${i})">Supprimer</button>
+ </td></tr>`).join("");
 }
 
-// =====================================
-// AFFICHAGE DES JOUEURS
-// =====================================
-
-function render() {
-
- const tbody = document.getElementById("players");
- tbody.innerHTML = "";
-
- const search = document.getElementById("search").value.toLowerCase();
- const filter = document.getElementById("filter").value;
-
- players.forEach((p,i) => {
-
-  if(!p.name.toLowerCase().includes(search)) return;
-  if(filter && p.pos !== filter) return;
-
-  const tr = document.createElement("tr");
-
-  const cells = [
-   `<td>
-  <div class="player-name">
-    ${p.image ? `<img class="player-photo"
-      src="${p.image}"
-      onerror="this.style.display='none'">` : ""}
-    ${field(i,"name",p.name,"text")}
-  </div>
-</td>`,
-   `<td>${field(i,"pos",p.pos,"text")}</td>`,
-   `<td>${field(i,"age",p.age)}</td>`,
-   `<td>${field(i,"ovr",p.ovr)}</td>`,
-   `<td>${trend(p.ovr,p.prevOvr)}</td>`,
-   `<td>${field(i,"value",p.value)}</td>`,
-   `<td>${trend(p.value,p.prevValue)}</td>`,
-   `<td>${field(i,"morale",p.morale)}</td>`,
-   `<td>${trend(p.morale,p.prevMorale)}</td>`,
-   `<td>${field(i,"apps",p.apps)}</td>`,
-   `<td>${field(i,"g",p.g)}</td>`,
-   `<td>${field(i,"a",p.a)}</td>`,
-   `<td>${field(i,"rating",p.rating)}</td>`,
-   `<td>${field(i,"contract",p.contract)}</td>`,
-   `<td><button class="danger" onclick="removePlayer(${i})">✕</button></td>`
-  ];
-
-  tr.innerHTML = cells.join("");
-  tbody.appendChild(tr);
- });
-
- updateStats();
+function modifier(i,k,v){
+ joueurs[i][k]=Number(v);
+ sauvegarder();
 }
 
-// =====================================
-// STATISTIQUES DU CLUB
-// =====================================
-
-// SYSTEME DE TRI
-let sortColumn = "";
-let sortDirection = 1;
-
-function sortPlayers(column) {
-
-  if (sortColumn === column) {
-    sortDirection *= -1;
-  } else {
-    sortColumn = column;
-    sortDirection = 1;
-  }
-
-  // Ordre personnalisé des postes
-  const positionOrder = [
-    "G",
-    "DD",
-    "DC",
-    "DG",
-    "MDC",
-    "MC",
-    "MOC",
-    "AD",
-    "AG",
-    "BU"
-  ];
-
-  players.sort((a, b) => {
-
-    let A = a[column];
-    let B = b[column];
-
-    if (column === "pos") {
-      A = positionOrder.indexOf(A);
-      B = positionOrder.indexOf(B);
-
-      if (A === -1) A = 999;
-      if (B === -1) B = 999;
-
-      return (A - B) * sortDirection;
-    }
-
-    if (typeof A === "string") {
-      return A.localeCompare(B, "fr", {
-        numeric: true,
-        sensitivity: "base"
-      }) * sortDirection;
-    }
-
-    return (Number(A || 0) - Number(B || 0)) * sortDirection;
-  });
-
-  render();
-}
-  
-function updateStats() {
-
- const total = players.length;
-
- const sum = key => players.reduce((s,p)=>s+Number(p[key]||0),0);
-
- const average = total ? (sum("ovr")/total).toFixed(1) : 0;
- const morale = total ? Math.round(sum("morale")/total) : 0;
- const rating = total ? (sum("rating")/total).toFixed(2) : 0;
-
- document.getElementById("total").textContent=total;
- document.getElementById("market").textContent=sum("value").toFixed(1)+" M€";
- document.getElementById("average").textContent=average;
- document.getElementById("morale").textContent=morale+"%";
- document.getElementById("rating").textContent=rating;
-
- document.getElementById("improving").textContent =
- players.filter(p=>p.ovr>p.prevOvr).length+" ↑";
-
- document.getElementById("unchanged").textContent =
- document.getElementById("improving").textContent =  players.filter(p => Number(p.ovr) > Number(p.prevOvr)).length + " ↑";  document.getElementById("unchanged").textContent =  players.filter(p => Number(p.ovr) === Number(p.prevOvr)).length + " →";  document.getElementById("declining").textContent =  players.filter(p => Number(p.ovr) < Number(p.prevOvr)).length + " ↓";+" →";
-
- document.getElementById("declining").textContent =
- players.filter(p=>p.ovr<p.prevOvr).length+" ↓";
+function ajouter(){
+ let nom=prompt("Nom du joueur ?");
+ if(!nom)return;
+ let poste=prompt("Poste (GK, CB, LB, RB, CDM, CM, CAM, LW, RW, ST) ?");
+ if(!poste)return;
+ let gen=Number(prompt("Note générale ?",80))||80;
+ joueurs.push({nom,poste:poste.toUpperCase(),gen,matchs:0,buts:0,passes:0,note:0,pret:false});
+ sauvegarder();
 }
 
-// =====================================
-// AJOUT / SUPPRESSION
-// =====================================
-
-function addPlayer() {
-
- players.push({
-  name:"Nouveau joueur",
-  pos:"MC",
-  age:20,
-  ovr:70,
-  prevOvr:70,
-  value:5,
-  prevValue:5,
-  morale:75,
-  prevMorale:75,
-  apps:0,
-  g:0,
-  a:0,
-  rating:0,
-  contract:2030
- });
-
- save();
-}
-
-function removePlayer(index) {
- if(confirm("Supprimer ce joueur de l'effectif ?")) {
-  players.splice(index,1);
-  save();
+function supprimer(i){
+ if(confirm("Retirer ce joueur de ta carrière ?")){
+ joueurs.splice(i,1);
+ sauvegarder();
  }
 }
 
-// =====================================
-// EXPORT / IMPORT DES DONNEES
-// =====================================
-
-function exportData() {
-
- const file = new Blob(
-  [JSON.stringify(players,null,2)],
-  {type:"application/json"}
- );
-
- const url = URL.createObjectURL(file);
- const a = document.createElement("a");
-
- a.href=url;
- a.download="manchester-city-fc27.json";
- a.click();
-
- URL.revokeObjectURL(url);
+function pret(i){
+ joueurs[i].pret=!joueurs[i].pret;
+ sauvegarder();
 }
 
-function importData(event) {
-
- const file = event.target.files[0];
- if(!file) return;
-
- const reader = new FileReader();
-
- reader.onload = () => {
-  try {
-   const data=JSON.parse(reader.result);
-
-   if(!Array.isArray(data)) throw new Error("Format invalide");
-
-   players=data;
-   save();
-   alert("Effectif importé !");
-  } catch(e) {
-   alert("Fichier JSON invalide.");
-  }
- };
-
- reader.readAsText(file);
+function statistiques(){
+ let actifs=joueurs.filter(j=>!j.pret);
+ document.getElementById("nbJoueurs").textContent=actifs.length;
+ document.getElementById("nbMatchs").textContent=actifs.reduce((s,j)=>s+j.matchs,0);
+ document.getElementById("nbButs").textContent=actifs.reduce((s,j)=>s+j.buts,0);
+ document.getElementById("nbPasses").textContent=actifs.reduce((s,j)=>s+j.passes,0);
 }
 
-function resetData() {
- if(confirm("Attention : remplacer toutes les données par l'effectif de départ ?")) {
-  players=JSON.parse(JSON.stringify(initialPlayers));
-  save();
- }
+function composer(){
+ let actifs=joueurs.filter(j=>!j.pret);
+ let formation=document.getElementById("formation").value;
+ let postes=formation==="433"
+ ?["GK","LB","CB","CB","RB","CM","CDM","CM","LW","ST","RW"]
+ :formation==="442"
+ ?["GK","LB","CB","CB","RB","LM","CM","CM","RM","ST","ST"]
+ :["GK","LB","CB","CB","RB","CDM","CM","LW","CAM","RW","ST"];
+
+ let disponibles=[...actifs];
+ let onze=postes.map(poste=>{
+  let compatibles=disponibles.filter(j=>j.poste===poste);
+  compatibles.sort((a,b)=>performance(b)-performance(a));
+  let joueur=compatibles[0];
+  if(joueur)disponibles.splice(disponibles.indexOf(joueur),1);
+  return joueur;
+ });
+
+ let lignes=formation==="433"
+ ?[[onze[8],onze[9],onze[10]],[onze[5],onze[6],onze[7]],[onze[1],onze[2],onze[3],onze[4]],[onze[0]]]
+ :formation==="442"
+ ?[[onze[9],onze[10]],[onze[5],onze[6],onze[7],onze[8]],[onze[1],onze[2],onze[3],onze[4]],[onze[0]]]
+ :[[onze[7],onze[8],onze[9]],[onze[5],onze[6]],[onze[1],onze[2],onze[3],onze[4]],[onze[0]]];
+
+ document.getElementById("terrain").innerHTML=lignes.map(l=>`
+ <div class="pitchrow">${l.map(j=>j?`
+ <div class="player"><b>${j.nom}</b><small>${j.poste}</small><span>${moyenne(j).toFixed(1)}</span></div>
+ `:`<div class="player">Poste libre</div>`).join("")}</div>`).join("");
+
+ document.getElementById("banc").innerHTML=disponibles
+ .sort((a,b)=>performance(b)-performance(a))
+ .slice(0,7).map(j=>`<div><b>${j.nom}</b><br><small>${j.poste} · ${moyenne(j).toFixed(1)}/10</small></div>`).join("");
 }
 
-// =====================================
-// INITIALISATION
-// =====================================
+function performance(j){
+ return moyenne(j)*10*.7+j.gen*.3;
+}
 
-render();
-
+afficher();
+composer();
+statistiques();
 </script>
-
 </body>
 </html>
