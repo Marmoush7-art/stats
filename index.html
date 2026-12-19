@@ -457,12 +457,14 @@ function eligible(p, role) {
 }
 
 // Calcul du score de performance.
+
 function score(p) {
   const general = Number(p.rating) || 0;
   const average = Number(p.average) || 0;
-
   const goals = Number(p.goals) || 0;
   const assists = Number(p.assists) || 0;
+  const potential = Number(p.potential) || 0;
+  const age = Number(p.age) || 25;
 
   const performance = average * 10;
 
@@ -471,10 +473,17 @@ function score(p) {
     goals * 3 + assists * 2
   );
 
-  return general * 0.40 +
-         performance * 0.40 +
-         contribution * 0.20;
+  const potentialScore = potential;
+
+  const ageScore = Math.max(0, Math.min(100, 40 - age));
+
+  return general * 0.30 +
+         performance * 0.35 +
+         contribution * 0.20 +
+         potentialScore * 0.10 +
+         ageScore * 0.05;
 }
+
 
 
 function changePlayerValue(id, field, value) {
