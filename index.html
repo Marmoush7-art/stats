@@ -84,7 +84,12 @@ section{margin-bottom:20px}
 <p class="muted">Utilise les flèches pour modifier les performances des joueurs.</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Joueur</th><th>Poste</th><th>Note FC 27</th><th>Matchs</th><th>Buts</th><th>Passes</th><th>Moyenne</th><th>Action</th></tr></thead>
+<th>Joueur</th>
+<th>Poste</th>
+<th>Note FC 27</th>
+<th>Potentiel</th>
+<th>Âge</th>
+<th>Matchs</th>
 <tbody id="activeTable"></tbody>
 </table>
 </div>
@@ -209,10 +214,28 @@ const initialPlayers = [
 ["Isaiah Dada-Mascoll","MDC",63,"loan","Lommel"]
 ];
 
+
 let players = JSON.parse(localStorage.getItem("cityFC27")) || initialPlayers.map((p,i)=>({
-id:i+1,name:p[0],pos:p[1],rating:p[2],status:p[3],club:p[4]||"",
-matches:0,goals:0,assists:0,average:0
+  id:i+1,
+  name:p[0],
+  pos:p[1],
+  rating:p[2],
+  potential:p[2],
+  age:25,
+  status:p[3],
+  club:p[4]||"",
+  matches:0,
+  goals:0,
+  assists:0,
+  average:0
 }));
+
+// Ajouter les nouvelles données aux anciennes sauvegardes
+players.forEach(p => {
+  if (p.potential === undefined) p.potential = p.rating;
+  if (p.age === undefined) p.age = 25;
+});
+
 
 function save(){
 localStorage.setItem("cityFC27",JSON.stringify(players));
@@ -328,7 +351,26 @@ document.getElementById("activeTable").innerHTML=active.map(p=>`
 <option value="AD" ${p.pos==="AD"?"selected":""}>AD</option>
 <option value="BU" ${p.pos==="BU"?"selected":""}>BU</option>
 </select>
-</td><td>${p.rating}</td>
+
+</td>
+<td>
+<input type="number" min="1" max="99"
+value="${p.rating}"
+onchange="changePlayerValue(${p.id},'rating',this.value)">
+</td>
+<td>
+<input type="number" min="1" max="99"
+value="${p.potential}"
+onchange="changePlayerValue(${p.id},'potential',this.value)">
+</td>
+<td>
+<input type="number" min="15" max="60"
+value="${p.age}"
+onchange="changePlayerValue(${p.id},'age',this.value)">
+</td>
+</td>
+<td>
+
 <td>${counter(p.id,'matches',p.matches)}</td>
 <td>${counter(p.id,'goals',p.goals)}</td>
 <td>${counter(p.id,'assists',p.assists)}</td>
@@ -434,12 +476,25 @@ function score(p) {
          contribution * 0.20;
 }
 
-function changePosition(id, newPos){
-    const p = players.find(x => x.id === id);
-    if(!p) return;
 
-    p.pos = newPos;
-    save();
+function changePlayerValue(id, field, value) {
+  const p = players.find(x => x.id === id);
+  if (!p) return;
+
+  let number = Number(value);
+
+  if (!Number.isFinite(number)) return;
+
+  if (field === "rating" || field === "potential") {
+    number = Math.max(1, Math.min(99, number));
+  }
+
+  if (field === "age") {
+    number = Math.max(15, Math.min(60, number));
+  }
+
+  p[field] = number;
+  save();
 }
 
 function makeTeam() {
